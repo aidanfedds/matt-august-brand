@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Matt August — Personal Brand Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#0c0c0d;--char:#141413;--char2:#1c1c1a;--char3:#232320;
+  --cream:#fdf4e0;--cream2:#e9e2d0;
+  --gold:#efa201;--gold2:#ffbf36;--goldd:#c98306;
+  --gray:#b9b9b7;--gray2:#84837f;--gray3:#57564f;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.14);
+  --blue:#9db8ff;--green:#7fdca0;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--cream);background:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden;}
+::selection{background:var(--gold);color:var(--ink);}
+.os{font-family:'Oswald',sans-serif;}.mono{font-family:'Fira Code',monospace;}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;line-height:.98;letter-spacing:.005em;}
+.eyebrow{font-family:'Fira Code',monospace;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.9em;}
+.eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor;display:inline-block;}
+.eyebrow.center{justify-content:center;}
+.gold{color:var(--gold);}.gold2{color:var(--gold2);}.muted{color:var(--gray);}.muted2{color:var(--gray2);}
+em{font-style:italic;color:var(--gold2);}strong{font-weight:600;color:#fff;}
+a{color:inherit;text-decoration:none;}
+
+section{position:relative;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,60px);}
+.band{padding:clamp(72px,11vw,140px) 0;position:relative;}
+.band.tight{padding:clamp(52px,7vw,90px) 0;}
+.sec-head{margin-bottom:clamp(34px,5vw,60px);}
+.sec-head h2{font-size:clamp(2.1rem,6vw,4.2rem);margin-top:18px;}
+.sec-head p.dek{max-width:660px;margin-top:20px;color:var(--gray);font-size:clamp(1rem,1.6vw,1.18rem);}
+.secno{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:.2em;color:var(--gray3);}
+.alt{background:linear-gradient(180deg,var(--char) 0%,var(--ink) 100%);}
+.alt2{background:var(--char);}
+.hair{height:1px;background:var(--line);border:none;}
+
+#scrollbar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--goldd),var(--gold2));z-index:200;transition:width .08s linear;}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(22px,5vw,60px);background:rgba(12,12,13,0);transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent;}
+nav.scrolled{background:rgba(12,12,13,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding-top:12px;padding-bottom:12px;}
+.brandmark{font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:15px;display:flex;align-items:center;gap:10px;}
+.brandmark .dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px 1px var(--gold);}
+.brandmark .sub{color:var(--gray2);font-family:'Fira Code';font-weight:400;letter-spacing:.16em;font-size:10.5px;text-transform:uppercase;}
+.navlinks{display:flex;gap:22px;align-items:center;}
+.navlinks a{font-family:'Fira Code';font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gray2);transition:color .2s;position:relative;padding:4px 0;}
+.navlinks a:hover{color:var(--cream);}
+.navlinks a.active{color:var(--gold);}
+.navlinks a.active::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1.5px;background:var(--gold);}
+.navcta{border:1px solid var(--gold);color:var(--gold)!important;padding:8px 16px!important;border-radius:40px;transition:all .22s;}
+.navcta:hover{background:var(--gold);color:var(--ink)!important;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.burger span{width:24px;height:2px;background:var(--cream);transition:.3s;}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:130px 0 70px;
+  background:radial-gradient(100% 70% at 78% 8%,rgba(239,162,1,.16),transparent 55%),
+             radial-gradient(90% 60% at 10% 100%,rgba(239,162,1,.10),transparent 60%),
+             linear-gradient(180deg,#0a0a0b,#0c0c0d);}
+.hero .gridbg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(120% 90% at 60% 30%,#000 30%,transparent 78%);}
+.hero-inner{position:relative;z-index:3;}
+.hero .kicker{margin-bottom:26px;}
+.hero h1{font-size:clamp(3.6rem,15vw,12rem);font-weight:700;line-height:.84;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff 30%,#f4e6c4 70%,#e6ae3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .lede{font-family:'Oswald';font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:clamp(.85rem,2.2vw,1.35rem);color:var(--gold2);margin-top:22px;padding-left:.28em;}
+.hero .logline{max-width:640px;margin-top:28px;font-size:clamp(1.02rem,1.7vw,1.24rem);color:var(--cream2);line-height:1.6;}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;}
+.hstat{border:1px solid var(--line2);border-radius:40px;padding:9px 17px;font-family:'Fira Code';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);background:rgba(0,0,0,.25);}
+.hstat b{color:var(--gold);font-weight:600;}
+.hero-foot{position:absolute;left:0;right:0;bottom:26px;z-index:3;}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.scrollcue{font-family:'Fira Code';font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray2);display:flex;align-items:center;gap:10px;}
+.scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s ease-in-out infinite;}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.7);}50%{opacity:1;transform:scaleY(1);}}
+.hero-mark{font-family:'Fira Code';font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}.reveal.d2{transition-delay:.16s;}.reveal.d3{transition-delay:.24s;}.reveal.d4{transition-delay:.32s;}
+
+.statement{font-family:'Oswald';font-weight:300;text-transform:uppercase;line-height:1.06;letter-spacing:.005em;font-size:clamp(1.7rem,4.6vw,3.3rem);}
+.statement .gold{font-weight:600;}
+.logline-lg{font-size:clamp(1.12rem,2.2vw,1.6rem);line-height:1.5;font-weight:400;color:var(--cream2);}
+
+/* grids + cards */
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:repeat(3,1fr);}.g4{grid-template-columns:repeat(4,1fr);}
+.card{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .25s,transform .25s,background .25s;}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);}
+.card.accent{border-top:2px solid var(--gold);}
+.card .cn{font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;color:var(--gray2);text-transform:uppercase;}
+.card h3{font-size:1.28rem;margin:12px 0 9px;letter-spacing:.02em;}
+.card h4{font-size:1.05rem;margin:10px 0 7px;letter-spacing:.03em;color:var(--gold2);}
+.card p{font-size:.95rem;color:var(--gray);}
+.ico{width:44px;height:44px;border-radius:11px;background:rgba(239,162,1,.1);border:1px solid rgba(239,162,1,.3);display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;color:var(--gold);font-size:1.25rem;}
+
+/* why split */
+.whygrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch;}
+.bigstat{display:flex;gap:30px;flex-wrap:wrap;}
+.bigstat .b .n{font-family:'Oswald';font-weight:600;font-size:clamp(2.6rem,7vw,4.4rem);line-height:.9;color:var(--gold);}
+.bigstat .b .n.dim{color:var(--gray);opacity:.55;}
+.bigstat .b .l{font-family:'Fira Code';font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gray2);margin-top:8px;}
+
+/* vision block */
+.vision{background:linear-gradient(120deg,var(--char2),var(--char));border:1px solid var(--line2);border-radius:20px;padding:clamp(30px,5vw,60px);}
+.vision .vstate{font-family:'Oswald';font-weight:300;text-transform:uppercase;line-height:1.08;font-size:clamp(1.5rem,3.8vw,2.7rem);}
+.vision .vstate .gold{font-weight:600;}
+
+/* values */
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+.value{background:var(--char);padding:30px;transition:background .25s;}
+.value:hover{background:var(--char2);}
+.value.lead{background:linear-gradient(135deg,rgba(239,162,1,.14),rgba(239,162,1,.02));}
+.value .vn{font-family:'Fira Code';color:var(--gold);font-size:12px;letter-spacing:.16em;}
+.value h3{font-size:1.32rem;margin:12px 0 10px;letter-spacing:.02em;}
+.value p{font-size:.95rem;color:var(--gray);}
+.value .tagpin{display:inline-block;margin-top:12px;font-family:'Fira Code';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(239,162,1,.4);border-radius:30px;padding:4px 10px;}
+
+/* three-layer positioning */
+.layers{display:flex;flex-direction:column;gap:14px;}
+.layer{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.layer:hover{border-color:var(--line2);}
+.layer.active{border-color:var(--gold);background:linear-gradient(120deg,rgba(239,162,1,.1),rgba(239,162,1,.02));}
+.layer .lh{display:flex;align-items:center;gap:18px;}
+.layer .lnum{font-family:'Oswald';font-weight:700;font-size:1.6rem;color:var(--gold);opacity:.6;min-width:40px;}
+.layer .lt{flex:1;}
+.layer .lt .lk{font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray2);}
+.layer .lt h3{font-size:1.5rem;letter-spacing:.02em;margin-top:4px;}
+.layer .lq{font-family:'Fira Code';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+.layer .ldetail{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease,margin .3s ease;}
+.layer.active .ldetail{max-height:260px;opacity:1;margin-top:18px;}
+.layer .ldetail p{color:var(--cream2);font-size:1rem;}
+.layer .ldetail .frs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.layer .ldetail .frs span{font-family:'Fira Code';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);border:1px solid var(--line2);border-radius:30px;padding:5px 11px;}
+
+/* audience rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.room{background:var(--char2);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:14px;padding:24px;}
+.room .rk{font-family:'Fira Code';font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;}
+.room h3{font-size:1.25rem;margin:8px 0 8px;letter-spacing:.02em;}
+.room p{font-size:.92rem;color:var(--gray);}
+
+/* engine tabs */
+.entabs{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;}
+.entab{flex:1;min-width:260px;background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:22px 24px;cursor:pointer;transition:all .25s;text-align:left;}
+.entab:hover{border-color:var(--line2);}
+.entab.active{border-color:var(--gold);background:linear-gradient(120deg,rgba(239,162,1,.12),rgba(239,162,1,.02));}
+.entab .ek{font-family:'Fira Code';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);}
+.entab.active .ek{color:var(--gold);}
+.entab h3{font-size:1.45rem;margin:8px 0 6px;letter-spacing:.02em;}
+.entab p{font-size:.9rem;color:var(--gray);}
+.enpanel{display:none;animation:fade .4s ease;}
+.enpanel.show{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.engrid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start;}
+.enlist{list-style:none;}
+.enlist li{position:relative;padding-left:24px;margin-bottom:14px;font-size:.97rem;color:var(--cream2);}
+.enlist li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.enlist li b{color:#fff;}
+.ownstrip{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.ownstrip .o{font-family:'Fira Code';font-size:10px;letter-spacing:.06em;border-radius:8px;padding:8px 13px;text-transform:uppercase;}
+.o.matt{background:rgba(239,162,1,.14);color:var(--gold2);border:1px solid rgba(239,162,1,.3);}
+.o.team{background:rgba(157,184,255,.12);color:var(--blue);border:1px solid rgba(157,184,255,.28);}
+
+/* studio diagram */
+.studio{background:#08090a;border:1px solid var(--line);border-radius:16px;padding:28px;}
+.studio .st-head{font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.stage{position:relative;height:230px;border:1px dashed var(--line2);border-radius:12px;background:radial-gradient(60% 80% at 50% 30%,rgba(239,162,1,.08),transparent 70%);}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;}
+.node .dotb{width:34px;height:34px;border-radius:9px;background:var(--char3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:15px;}
+.node.subj .dotb{background:var(--gold);border-color:var(--gold);}
+.node .nl{font-family:'Fira Code';font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-top:7px;}
+.gearchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.gearchips .g{font-family:'Fira Code';font-size:10.5px;letter-spacing:.05em;color:var(--gray);border:1px solid var(--line2);border-radius:30px;padding:8px 14px;}
+.gearchips .g b{color:var(--gold);}
+
+/* script framework */
+.scriptflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;}
+.scriptstep{background:var(--char2);border:1px solid var(--line);border-radius:11px;padding:16px 14px;border-top:2px solid var(--gold);}
+.scriptstep .ssn{font-family:'Fira Code';font-size:9px;letter-spacing:.12em;color:var(--gray2);text-transform:uppercase;}
+.scriptstep h4{font-size:1rem;margin:6px 0 6px;color:var(--cream);letter-spacing:.02em;}
+.scriptstep p{font-size:.8rem;color:var(--gray);}
+
+/* question bank */
+.qbank{background:linear-gradient(120deg,var(--char2),var(--char));border:1px solid var(--line2);border-radius:16px;padding:clamp(24px,4vw,40px);}
+.qshuffle{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px;}
+.qshuffle .qbig{font-family:'Oswald';font-weight:500;text-transform:none;font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1.15;color:var(--cream);flex:1;min-width:260px;letter-spacing:.01em;}
+.qshuffle .qcat{font-family:'Fira Code';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.qbtn{font-family:'Fira Code';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--gold);border:none;border-radius:40px;padding:12px 20px;cursor:pointer;transition:transform .15s,background .2s;white-space:nowrap;}
+.qbtn:hover{background:var(--gold2);transform:translateY(-2px);}
+.qbtn:active{transform:translateY(0);}
+.qacc{border-top:1px solid var(--line);}
+.qcatrow{border-bottom:1px solid var(--line);}
+.qcathead{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;cursor:pointer;}
+.qcathead .qct{font-family:'Oswald';font-weight:600;text-transform:uppercase;font-size:1.12rem;letter-spacing:.03em;}
+.qcathead .qcount{font-family:'Fira Code';font-size:10.5px;color:var(--gray2);letter-spacing:.1em;}
+.qcathead .qx{font-family:'Oswald';color:var(--gold);font-size:1.4rem;transition:transform .3s;}
+.qcatrow.open .qx{transform:rotate(45deg);}
+.qlist{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.qcatrow.open .qlist{max-height:420px;}
+.qlist ul{list-style:none;padding:2px 4px 18px;}
+.qlist li{position:relative;padding:9px 0 9px 22px;font-size:.96rem;color:var(--cream2);border-bottom:1px solid rgba(255,255,255,.04);}
+.qlist li:last-child{border-bottom:none;}
+.qlist li::before{content:"›";position:absolute;left:2px;color:var(--gold);font-family:'Fira Code';}
+
+/* responsibility board */
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;}
+.rtab{font-family:'Fira Code';font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray2);border:1px solid var(--line);border-radius:40px;padding:10px 20px;cursor:pointer;transition:all .22s;background:var(--char2);}
+.rtab:hover{color:var(--cream);border-color:var(--line2);}
+.rtab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
+.rboard{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.rcol{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:26px;}
+.rcol.matt{border-top:2px solid var(--gold);}
+.rcol.team{border-top:2px solid var(--blue);}
+.rcol .rhh{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.rcol .rbadge{font-family:'Fira Code';font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:30px;}
+.rcol.matt .rbadge{background:rgba(239,162,1,.14);color:var(--gold2);}
+.rcol.team .rbadge{background:rgba(157,184,255,.12);color:var(--blue);}
+.rcol h3{font-size:1.3rem;letter-spacing:.02em;}
+.rcol ul{list-style:none;}
+.rcol li{position:relative;padding:10px 0 10px 24px;font-size:.95rem;color:var(--cream2);border-bottom:1px solid rgba(255,255,255,.05);}
+.rcol li:last-child{border-bottom:none;}
+.rcol li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:8px;border-radius:50%;}
+.rcol.matt li::before{background:var(--gold);}
+.rcol.team li::before{background:var(--blue);}
+.rcol li b{color:#fff;}
+.rload{font-family:'Fira Code';font-size:10.5px;letter-spacing:.08em;color:var(--gray2);text-transform:uppercase;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+.rload b{color:var(--gold);}
+
+/* roadmap */
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.ptab{font-family:'Fira Code';font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gray2);border:1px solid var(--line);border-radius:40px;padding:10px 18px;cursor:pointer;transition:all .22s;background:var(--char2);}
+.ptab:hover{color:var(--cream);border-color:var(--line2);}
+.ptab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
+.ppanel{display:none;animation:fade .4s ease;}
+.ppanel.show{display:block;}
+.pmeta{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.pmeta h3{font-size:1.7rem;letter-spacing:.02em;}
+.pmeta .pwhen{font-family:'Fira Code';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.pmeta .pgoal{color:var(--gray);font-size:.98rem;}
+.ptask{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:start;}
+.ptask:last-child{border-bottom:none;}
+.ptask .owner{font-family:'Fira Code';font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;white-space:nowrap;margin-top:2px;}
+.owner.matt{background:rgba(239,162,1,.14);color:var(--gold2);}
+.owner.team{background:rgba(157,184,255,.12);color:var(--blue);}
+.owner.both{background:rgba(127,220,160,.12);color:var(--green);}
+.ptask .ptx{font-size:.97rem;color:var(--cream2);}
+.ptask .ptx b{color:#fff;}
+
+/* library / modules */
+.modgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.module{background:var(--char2);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:all .28s;position:relative;overflow:hidden;min-height:250px;}
+.module.live{cursor:pointer;border-color:rgba(239,162,1,.4);}
+.module.live:hover{transform:translateY(-5px);border-color:var(--gold);background:linear-gradient(160deg,rgba(239,162,1,.1),var(--char2));}
+.module.live::after{content:"→";position:absolute;top:24px;right:26px;font-family:'Oswald';font-size:1.4rem;color:var(--gold);transition:transform .25s;}
+.module.live:hover::after{transform:translate(4px,-2px);}
+.module .mstatus{font-family:'Fira Code';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:30px;align-self:flex-start;}
+.mstatus.on{background:rgba(127,220,160,.14);color:var(--green);}
+.mstatus.dev{background:rgba(255,255,255,.06);color:var(--gray2);}
+.mstatus.ref{background:rgba(157,184,255,.12);color:var(--blue);}
+.module .mk{font-family:'Fira Code';font-size:10px;letter-spacing:.14em;color:var(--gray2);text-transform:uppercase;margin:20px 0 0;}
+.module h3{font-size:1.55rem;margin:8px 0 10px;letter-spacing:.02em;}
+.module p{font-size:.93rem;color:var(--gray);margin-top:auto;}
+.module .mopen{font-family:'Fira Code';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:16px;}
+
+/* featured module · the crossing spotlight */
+@keyframes drift{0%{transform:translateX(-40px);opacity:0;}20%{opacity:.8;}100%{transform:translateX(40px);opacity:0;}}
+.crossing-spot{background:radial-gradient(120% 80% at 50% 122%,rgba(239,162,1,.20),rgba(239,162,1,.04) 34%,transparent 60%),linear-gradient(180deg,#0a0d0f,#0b0f12 55%,#0c0c0d);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.cs-ripples{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;overflow:hidden;opacity:.4;}
+.cs-ripples span{position:absolute;left:-20%;right:-20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,191,54,.5),transparent);animation:drift linear infinite;}
+.cspot-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center;position:relative;z-index:2;}
+.cspot-badge{display:inline-flex;align-items:center;gap:10px;font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(239,162,1,.4);border-radius:40px;padding:8px 15px;background:rgba(0,0,0,.25);}
+.cspot-title{font-family:'Oswald';font-weight:700;text-transform:uppercase;line-height:.88;font-size:clamp(3rem,8vw,6rem);margin:22px 0 0;background:linear-gradient(180deg,#fff 28%,#f4e6c4 68%,#e6ae3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.cspot-sub{font-family:'Oswald';font-weight:300;text-transform:uppercase;letter-spacing:.26em;font-size:clamp(.8rem,2vw,1.1rem);color:var(--gold2);margin-top:14px;}
+.cspot-grid p{color:var(--cream2);margin-top:20px;font-size:1.05rem;max-width:520px;}
+.cspot-cta{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink)!important;font-family:'Fira Code';font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:15px 26px;border-radius:44px;margin-top:28px;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 6px 24px rgba(239,162,1,.18);}
+.cspot-cta:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(239,162,1,.28);}
+.cspot-cta .ar{font-family:'Oswald';font-size:1.15rem;}
+.cspot-visual{background:rgba(8,9,10,.72);border:1px solid var(--line2);border-radius:18px;padding:30px;position:relative;overflow:hidden;}
+.cspot-visual::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--goldd),var(--gold2),transparent);}
+.cspot-times{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.cspot-times .t{text-align:center;flex:1;}
+.cspot-times .lab{font-family:'Fira Code';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);display:block;margin-bottom:8px;}
+.cspot-times .val{font-family:'Oswald';font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);line-height:.9;color:var(--gold);}
+.cspot-times .val.dim{color:var(--gray);opacity:.55;}
+.cspot-times .ar{font-family:'Oswald';color:var(--gold);font-size:1.6rem;opacity:.7;}
+.cspot-log{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-family:'Fira Code';}
+.cspot-log .lr{display:flex;justify-content:space-between;padding:7px 0;font-size:11.5px;}
+.cspot-log .lr .k{color:var(--gray2);letter-spacing:.1em;text-transform:uppercase;font-size:10px;}
+.cspot-log .lr .v{color:var(--cream);letter-spacing:.04em;}
+.cspot-note{font-family:'Fira Code';font-size:9px;letter-spacing:.06em;color:var(--gray3);text-transform:uppercase;margin-top:14px;}
+
+/* ask */
+.ask{background:radial-gradient(120% 100% at 50% 0%,rgba(239,162,1,.14),transparent 55%),var(--ink);text-align:center;}
+.asklist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;text-align:left;}
+.askcard{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:28px;}
+.askcard .an{font-family:'Oswald';font-weight:700;font-size:2.2rem;color:var(--gold);line-height:1;}
+.askcard h3{font-size:1.16rem;margin:12px 0 8px;letter-spacing:.02em;}
+.askcard p{font-size:.92rem;color:var(--gray);}
+.closer{margin-top:60px;}
+.closer .big-close{font-family:'Oswald';font-weight:300;text-transform:uppercase;line-height:1.04;font-size:clamp(1.8rem,5vw,3.4rem);}
+.closer .big-close .gold{font-weight:600;}
+
+footer{border-top:1px solid var(--line);padding:40px 0;}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+footer .mono{font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray2);}
+.disc{font-family:'Fira Code';font-size:10px;letter-spacing:.06em;color:var(--gray3);text-transform:uppercase;margin-top:14px;}
+
+@media(max-width:940px){
+  .navlinks{display:none;}
+  .burger{display:flex;}
+  .navlinks.open{display:flex;position:fixed;top:60px;left:0;right:0;flex-direction:column;background:rgba(12,12,13,.97);backdrop-filter:blur(14px);padding:22px clamp(22px,5vw,60px);gap:18px;border-bottom:1px solid var(--line);}
+  .whygrid,.engrid,.cspot-grid{grid-template-columns:1fr;gap:26px;}
+  .g3,.g4,.rooms,.modgrid,.asklist{grid-template-columns:1fr 1fr;}
+  .scriptflow{grid-template-columns:1fr 1fr;}
+  .rboard{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  body{font-size:16px;}
+  .g2,.g3,.g4,.rooms,.modgrid,.asklist,.values{grid-template-columns:1fr;}
+  .scriptflow{grid-template-columns:1fr;}
+  .layer .lq{display:none;}
+  .hero .lede{letter-spacing:.18em;}
+}
+</style>
+</head>
+<body>
+
+<div id="scrollbar"></div>
+
+<nav id="nav">
+  <a href="#top" class="brandmark"><span class="dot"></span>Matt August <span class="sub">/ Brand OS</span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="#why">Why</a>
+    <a href="#vision">Vision</a>
+    <a href="#values">Values</a>
+    <a href="#position">Positioning</a>
+    <a href="#crossing" style="color:var(--gold2)">The Crossing</a>
+    <a href="#engine">Engine</a>
+    <a href="#who">Who Does What</a>
+    <a href="#ask" class="navcta">The Ask</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="gridbg"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow kicker">Personal Brand · The Operating System · 2026</div>
+    <h1>Matt<br>August</h1>
+    <div class="lede">The Brand Behind The Business</div>
+    <p class="logline">
+      The complete engine for Matt's personal brand — the vision, what he stands for, why it exists,
+      how the content actually gets made, and exactly who does what. <em>The strategy zoomed all the way out —
+      with every series, like The Crossing, plugging in as a module.</em>
+    </p>
+    <div class="hero-stats">
+      <span class="hstat"><b>~217K</b> the business</span>
+      <span class="hstat"><b>~24K</b> the man</span>
+      <span class="hstat"><b>3rd-gen</b> since 1945</span>
+      <span class="hstat"><b>$4.7M+</b> raised for charity</span>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div class="scrollcue"><span class="ln"></span> Scroll to open the system</div>
+      <div class="hero-mark">Ambition&nbsp;Meets&nbsp;Empathy</div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 · WHY -->
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">01 — Why A Personal Brand</span>
+      <h2>The Business Is Famous.<br>The <span class="gold">Man</span> Is The<br>Untapped Asset.</h2>
+      <p class="dek">Before any content, the honest question: why build this at all? Because people don't follow companies — they follow people. And a trusted personal platform opens doors a dealership never could.</p>
+    </div>
+
+    <div class="whygrid">
+      <div class="card reveal d1" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="bigstat">
+          <div class="b"><div class="n dim">~24K</div><div class="l">@mattaugust<br>the person</div></div>
+          <div class="b"><div class="n">~217K</div><div class="l">@augustmotorcars<br>the business</div></div>
+          <div class="b"><div class="n">9×</div><div class="l">the warm audience<br>we route to him</div></div>
+        </div>
+        <p class="muted" style="margin-top:26px;font-size:.98rem;">
+          We're not starting cold at 24K. We're pointing an existing, warm 217K audience at a single, ownable person.
+        </p>
+      </div>
+      <div class="grid reveal d2" style="gap:16px;">
+        <div class="card"><div class="cn">Reason 01 — Trust transfers</div><p style="margin-top:8px;">People attach to a person first, then transfer that trust to the ventures, deals and causes behind them. Matt is currently a guest star on his own company's feed. We make him the lead.</p></div>
+        <div class="card"><div class="cn">Reason 02 — It opens doors</div><p style="margin-top:8px;">A real platform is the key to media and stages, partners and investors, and podcast bookings — the things a dealership listing can't buy. The goal is leverage, <strong>not</strong> selling more cars directly.</p></div>
+        <div class="card"><div class="cn">Reason 03 — It compounds & lasts</div><p style="margin-top:8px;">One audience amplifies everything at once — August After Dark, the Foundation, future ventures. It's the single asset that outlives any one business.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- 02 · VISION -->
+<section class="band alt" id="vision">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">02 — The Vision</span>
+      <h2>Where This Goes.</h2>
+      <p class="dek">The north star every post is quietly pointed at. Not a follower number — a reputation.</p>
+    </div>
+
+    <div class="vision reveal d1">
+      <span class="eyebrow">The vision statement</span>
+      <p class="vstate" style="margin-top:20px;">
+        To make Matt August the most <span class="gold">trusted</span> name in the exotic-car world —
+        and the proof that you can win at the highest level <span class="gold">without ever needing to show off</span>.
+        A platform that turns thirty years of operating into media, mentorship, and momentum —
+        for the Okanagan, the Foundation, and everyone still building.
+      </p>
+      <div class="grid g3" style="margin-top:36px;">
+        <div><h4 class="os gold" style="font-size:1.05rem;">Known for judgment</h4><p class="muted" style="font-size:.92rem;">The voice people cite when they talk exotic cars, business, or building something real.</p></div>
+        <div><h4 class="os gold" style="font-size:1.05rem;">Respected for substance</h4><p class="muted" style="font-size:.92rem;">A serious operator worth a deal, a stage or an interview — not a hype account.</p></div>
+        <div><h4 class="os gold" style="font-size:1.05rem;">Loved for generosity</h4><p class="muted" style="font-size:.92rem;">The figure whose default is giving back — and whose audience feels it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · VALUES -->
+<section class="band" id="values">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">03 — What He Stands For</span>
+      <h2>Substance<br>Over Flash.</h2>
+      <p class="dek">Matt has beautiful things — but he isn't doing this to be seen with them. That distinction is the whole brand. These six principles are the filter every piece of content passes through.</p>
+    </div>
+
+    <div class="values reveal d1">
+      <div class="value lead">
+        <span class="vn">PRINCIPLE 01</span>
+        <h3>Substance Over Flash</h3>
+        <p>He has the nice things; he's not doing it for the "look at me." Every post has to earn attention with value or honesty — never a flex. If it only says "look what I have," it doesn't ship.</p>
+        <span class="tagpin">The north principle</span>
+      </div>
+      <div class="value">
+        <span class="vn">PRINCIPLE 02</span>
+        <h3>Ambition Meets Empathy</h3>
+        <p>His own words. The rare luxury figure who leads with giving, not gloating — ambitious as hell, and generous by default.</p>
+      </div>
+      <div class="value">
+        <span class="vn">PRINCIPLE 03</span>
+        <h3>Mastery Is A Daily Choice</h3>
+        <p>Put your mind to something, be willing to be bad at it, and out-work the gap. Discipline you can watch — this is exactly what The Crossing makes literal.</p>
+      </div>
+      <div class="value">
+        <span class="vn">PRINCIPLE 04</span>
+        <h3>Old-School Values, New-School Approach</h3>
+        <p>Handshake integrity and a family name since 1945 — delivered through modern media. The trust of a legacy business with the reach of a creator.</p>
+      </div>
+      <div class="value">
+        <span class="vn">PRINCIPLE 05</span>
+        <h3>Experience Over Transaction</h3>
+        <p>"Come for a coffee, talk shop." Relationships before deals. He's redefining what buying — and following — feels like.</p>
+      </div>
+      <div class="value">
+        <span class="vn">PRINCIPLE 06</span>
+        <h3>Curiosity As A Discipline</h3>
+        <p>Always extracting how builders won and what it cost them. The engine of the podcast, and the reason he's still learning at the top.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- 04 · POSITIONING (3 layers) -->
+<section class="band alt" id="position">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">04 — The Positioning</span>
+      <h2>Three Layers,<br>One Man.</h2>
+      <p class="dek">The cars are how the world finds him — but they were never the point. The brand works in three layers: the hook that gets attention, the substance that keeps it, and the soul that earns love. Click each layer.</p>
+    </div>
+
+    <div class="layers reveal d1" id="layers">
+      <div class="layer active" data-l="0">
+        <div class="lh">
+          <div class="lnum">01</div>
+          <div class="lt"><div class="lk">The Hook · how the world finds him</div><h3>Automotive Authority</h3></div>
+          <div class="lq">Stops the scroll</div>
+        </div>
+        <div class="ldetail">
+          <p>Exotic cars are the most scroll-stopping, credibility-proving asset he owns. First looks, market takes, his proprietary <em>August Score</em>. This is the top of the funnel — the reach engine that earns him the right to be heard on everything else.</p>
+          <div class="frs"><span>First Look</span><span>The August Score</span><span>From The Lot</span><span>Delivered</span></div>
+        </div>
+      </div>
+      <div class="layer" data-l="1">
+        <div class="lh">
+          <div class="lnum">02</div>
+          <div class="lt"><div class="lk">The Substance · why they stay</div><h3>The Operator's Mind</h3></div>
+          <div class="lq">Earns trust</div>
+        </div>
+        <div class="ldetail">
+          <p>Real lessons from building a multi-business empire and 800+ deals — sales, negotiation, hiring, building a brand from a family name. This is the studio content: entrepreneurial advice with the receipts to back it. The layer that makes partners and press take him seriously.</p>
+          <div class="frs"><span>Operator's Notes</span><span>Founder's Table</span><span>Studio Talking Heads</span><span>Sales Tips</span></div>
+        </div>
+      </div>
+      <div class="layer" data-l="2">
+        <div class="lh">
+          <div class="lnum">03</div>
+          <div class="lt"><div class="lk">The Soul · why they root for him</div><h3>The Man Behind It</h3></div>
+          <div class="lq">Earns love</div>
+        </div>
+        <div class="ldetail">
+          <p>Humility, mastery, curiosity, and giving back. The human being who fails at rowing on Day 1 and the philanthropist behind a $4.7M rally. This is the least copyable layer — and where <strong>The Crossing</strong> lives. It's what turns a following into loyalty.</p>
+          <div class="frs"><span>The Crossing</span><span>Ambition Meets Empathy</span><span>The Dream Rally</span><span>Day-in-the-life</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rooms reveal d2" style="margin-top:34px;">
+      <div class="room"><div class="rk">Room 01 — Reach</div><h3>The Enthusiasts</h3><p>Car lovers and aspirational 20–45s. They give volume, shares and the algorithm — the reach that makes the other two rooms pay attention.</p></div>
+      <div class="room"><div class="rk">Room 02 — Revenue</div><h3>Buyers &amp; Collectors</h3><p>HNW clients and serious collectors. They give deals and credibility; they want trust, taste and proof he knows the market.</p></div>
+      <div class="room"><div class="rk">Room 03 — Leverage</div><h3>Partners &amp; Press</h3><p>Investors, brands, media and fellow founders. They give opportunity; they want a serious operator with a real platform.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED MODULE · THE CROSSING -->
+<section class="band crossing-spot" id="crossing">
+  <div class="cs-ripples" id="csRipples"></div>
+  <div class="wrap">
+    <div class="cspot-grid">
+      <div class="reveal">
+        <span class="cspot-badge">◆ The Series · No. 01</span>
+        <h2 class="cspot-title">The Crossing</h2>
+        <div class="cspot-sub">30 Days · One Lake · From Zero</div>
+        <p>
+          The <strong>Soul layer, made real</strong> — and the first series plugged into everything above.
+          Matt buys a rowing scull and gives himself 30 days to cross Okanagan Lake, timed Day 1 vs Day 30.
+          It's the clearest proof that he leads with <em>substance, not flash</em>: a successful man willing to be
+          bad at something, then out-work the gap in public.
+        </p>
+        <a class="cspot-cta" href="the-crossing-creative-direction.html">Enter The Crossing <span class="ar">→</span></a>
+      </div>
+      <div class="cspot-visual reveal d1">
+        <div class="cspot-times">
+          <div class="t"><span class="lab">Day 01</span><span class="val dim">41:06</span></div>
+          <div class="ar">→</div>
+          <div class="t"><span class="lab">Day 30</span><span class="val">19:48</span></div>
+        </div>
+        <div class="cspot-log">
+          <div class="lr"><span class="k">Series</span><span class="v">01 · The Crossing</span></div>
+          <div class="lr"><span class="k">Format</span><span class="v">Launch + 4 weekly chapters</span></div>
+          <div class="lr"><span class="k">Cadence</span><span class="v">3 posts / wk · never daily</span></div>
+          <div class="lr"><span class="k">Brand layer</span><span class="v">The Soul</span></div>
+        </div>
+        <div class="cspot-note">↑ Full interactive direction inside — illustrative times, real data TBD.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- 05 · THE ENGINE (two modes) -->
+<section class="band" id="engine">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">05 — The Content Engine</span>
+      <h2>Three Modes.<br>One Machine.</h2>
+      <p class="dek">Every piece of content is made one of three ways — the raw phone footage Matt captures himself, the professional sit-down talking heads we record, and the cinematic films we produce. Together they cover reach, authority and prestige without burning him out.</p>
+    </div>
+
+    <div class="entabs reveal d1" id="entabs">
+      <button class="entab active" data-en="0">
+        <div class="ek">Mode A · Matt self-films</div>
+        <h3>The Field Kit</h3>
+        <p>Phone-first, raw, authentic. Low friction — Matt's already willing and able.</p>
+      </button>
+      <button class="entab" data-en="1">
+        <div class="ek">Mode B · We record &amp; script</div>
+        <h3>The Studio</h3>
+        <p>Professional sit-down talking heads. Entrepreneurial advice and sales lessons, batched.</p>
+      </button>
+      <button class="entab" data-en="2">
+        <div class="ek">Mode C · We produce</div>
+        <h3>Cinematic Films</h3>
+        <p>High-production, luxury storytelling. The scale and emotion of Matt's world — where The Crossing lives.</p>
+      </button>
+    </div>
+
+    <div class="reveal d2">
+      <!-- Mode A -->
+      <div class="enpanel show" data-en="0">
+        <div class="engrid">
+          <div>
+            <h3 class="os" style="font-size:1.5rem;margin-bottom:14px;">The Field Kit <span class="muted2" style="font-size:.9rem;font-weight:400;">— phone-first, authenticity engine</span></h3>
+            <p class="muted" style="margin-bottom:18px;">The raw, human layer. Matt films this himself on his phone — no crew, no schedule pressure. It's the volume and the honesty that make the polished studio content believable.</p>
+            <ul class="enlist">
+              <li><b>Video journals</b> — 30–60s straight to camera after something happens. The Crossing runs entirely on these.</li>
+              <li><b>First looks &amp; the lot</b> — "you saw it here first," walking the new arrivals.</li>
+              <li><b>Day-in-the-life &amp; BTS</b> — the texture of running the empire, the Okanagan, the dog.</li>
+              <li><b>Reactive Stories</b> — polls, AMAs, DMs — the warm channel where relationships start.</li>
+            </ul>
+            <div class="ownstrip">
+              <span class="o matt">Matt owns: capture + the hook</span>
+              <span class="o team">Team owns: edit · caption · post</span>
+            </div>
+          </div>
+          <div class="card" style="border-top:2px solid var(--gold);">
+            <h4>Direction for Matt's phone footage</h4>
+            <ul class="enlist" style="margin-top:6px;">
+              <li>Shoot <b>vertical</b>, in good natural light, eyes to the lens.</li>
+              <li>Say the <b>hook in the first 2 seconds</b> — no "hey guys."</li>
+              <li>One idea per clip. Rough &amp; real beats polished &amp; late.</li>
+              <li>Send everything — the team decides what makes the cut.</li>
+            </ul>
+            <div class="disc" style="margin-top:16px;">The Crossing's "3-minute capture rule" is this mode formalized for one series. Same discipline, everywhere.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Mode B -->
+      <div class="enpanel" data-en="1">
+        <div class="engrid" style="margin-bottom:30px;">
+          <div>
+            <h3 class="os" style="font-size:1.5rem;margin-bottom:14px;">The Studio <span class="muted2" style="font-size:.9rem;font-weight:400;">— scripted authority, the credibility engine</span></h3>
+            <p class="muted" style="margin-bottom:18px;">The elevated layer we produce. Professional sit-down talking heads where Matt shares entrepreneurial advice and the sales lessons of thirty years — prompted from a question bank, or read off a teleprompter for tighter scripted beats. This is the content that makes him a thought leader and, eventually, monetizes.</p>
+            <ul class="enlist">
+              <li><b>Entrepreneurial advice</b> — building, hiring, systems, the family-name-to-brand story.</li>
+              <li><b>Sales tips &amp; tricks</b> — how he reads a buyer, closes without being "salesy," handles a stalling deal.</li>
+              <li><b>Lessons &amp; mistakes</b> — the expensive ones, told with the takeaway.</li>
+              <li><b>Batch model</b> — one half-day → 8–12 authority clips + carousels + newsletter fodder.</li>
+            </ul>
+            <div class="ownstrip">
+              <span class="o team">Team owns: setup · scripts · film · edit</span>
+              <span class="o matt">Matt owns: show up · deliver · approve</span>
+            </div>
+          </div>
+          <div class="card" style="border-top:2px solid var(--gold);">
+            <h4>The format</h4>
+            <p class="muted" style="margin-bottom:14px;">Clean, professionally-shot sit-down sessions — Matt to camera, giving his advice the polish and authority it deserves. The point isn't the set; it's that this content looks and sounds credible.</p>
+            <ul class="enlist" style="margin-top:6px;">
+              <li>Professional <b>sit-down talking heads</b>, shot properly.</li>
+              <li><b>Scripted or prompted</b> — a teleprompter for the tighter beats.</li>
+              <li><b>Batched</b> — many pieces from one focused session.</li>
+              <li>On-brand look: restrained, warm, expensive.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">The script framework — every scripted piece</span>
+          <div class="scriptflow" style="margin-top:16px;">
+            <div class="scriptstep"><div class="ssn">Step 01</div><h4>Hook</h4><p>A scroll-stopping first line. A claim, a number, a contrarian take.</p></div>
+            <div class="scriptstep"><div class="ssn">Step 02</div><h4>Context</h4><p>The real situation it came from — his actual experience.</p></div>
+            <div class="scriptstep"><div class="ssn">Step 03</div><h4>The Lesson</h4><p>The transferable insight, said plainly.</p></div>
+            <div class="scriptstep"><div class="ssn">Step 04</div><h4>Proof</h4><p>A story or a figure that makes it land as earned, not theory.</p></div>
+            <div class="scriptstep"><div class="ssn">Step 05</div><h4>Takeaway</h4><p>One line to remember + a soft "save / follow / DM."</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode C -->
+      <div class="enpanel" data-en="2">
+        <div class="engrid">
+          <div>
+            <h3 class="os" style="font-size:1.5rem;margin-bottom:14px;">Cinematic Documentation <span class="muted2" style="font-size:.9rem;font-weight:400;">— the prestige layer</span></h3>
+            <p class="muted" style="margin-bottom:18px;">The fully-produced, cinematic layer — high-value visuals, patient storytelling, real emotion. This is where the luxury, taste and scale of Matt's world get captured properly, and where series like <strong>The Crossing</strong> live. It doesn't sell; it makes people <em>feel</em> — and it makes the whole brand feel premium.</p>
+            <ul class="enlist">
+              <li><b>Signature series</b> — The Crossing and the "30 days" franchise, shot like a film.</li>
+              <li><b>Brand &amp; story films</b> — the man, the legacy, the Okanagan, told cinematically.</li>
+              <li><b>The Dream Rally &amp; Foundation</b> — the giving, captured with the weight it deserves.</li>
+              <li><b>Luxury lifestyle</b> — the cars, the taste, the world — shown, never bragged.</li>
+            </ul>
+            <div class="ownstrip">
+              <span class="o team">Team owns: full production · film · grade</span>
+              <span class="o matt">Matt owns: show up · be real</span>
+            </div>
+          </div>
+          <div class="card" style="border-top:2px solid var(--gold);display:flex;flex-direction:column;">
+            <div class="cn">The bar</div>
+            <h4 style="margin-top:8px;">High-luxury, high-value visuals</h4>
+            <ul class="enlist" style="margin-top:10px;">
+              <li>Cinema-grade camera, drone, a warm filmic grade.</li>
+              <li>Patient pacing — let the moments breathe.</li>
+              <li>Luxury shown with restraint — <b>substance over flash</b>.</li>
+              <li>Every frame could hang on a wall.</li>
+            </ul>
+            <a class="cspot-cta" href="the-crossing-creative-direction.html" style="margin-top:auto;align-self:flex-start;">See it in The Crossing <span class="ar">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- 06 · QUESTION BANK -->
+<section class="band alt" id="questions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">06 — The Prompt Library</span>
+      <h2>What We Put<br>In Front Of Him.</h2>
+      <p class="dek">The engine runs on questions. Here's a starter bank across the themes Matt owns — from hard sales lessons to the sentimental, human stuff that makes people love him. Each one is a talking head, a script, or a Reel. Hit shuffle for a random prompt, or open a category.</p>
+    </div>
+
+    <div class="qbank reveal d1">
+      <div class="qshuffle">
+        <div class="qbig" id="qBig">
+          <span class="qcat" id="qCat">Sales &amp; Closing</span>
+          What's the difference between selling a $40K car and a $400K car?
+        </div>
+        <button class="qbtn" id="qShuffle">↻ Shuffle prompt</button>
+      </div>
+      <div class="qacc" id="qAcc"></div>
+    </div>
+    <p class="disc reveal">This is a living document — the bank grows every time Matt tells a story worth turning into a lesson.</p>
+  </div>
+</section>
+
+<!-- 07 · WHO DOES WHAT -->
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">07 — Who Does What</span>
+      <h2>His Job.<br>Our Job.</h2>
+      <p class="dek">The engine only runs if the split is crystal clear. Matt's time is the scarce resource — we protect it and carry everything else. Toggle to see each side, or where they meet.</p>
+    </div>
+
+    <div class="rtabs reveal d1" id="rtabs">
+      <button class="rtab active" data-r="0">Both sides</button>
+      <button class="rtab" data-r="1">Matt only</button>
+      <button class="rtab" data-r="2">The team only</button>
+      <button class="rtab" data-r="3">Shared calls</button>
+    </div>
+
+    <div class="rboard reveal d2" id="rboard">
+      <div class="rcol matt">
+        <div class="rhh"><span class="rbadge">Matt · Talent</span></div>
+        <h3>What Matt Does</h3>
+        <ul>
+          <li><b>Shows up on camera</b> — one studio half-day a month, batched.</li>
+          <li><b>Films the phone content</b> — journals, first-looks, BTS (the 3-min rule).</li>
+          <li><b>Trains &amp; captures The Crossing</b> — the series that needs him on the water.</li>
+          <li><b>Brings the raw material</b> — the stories, opinions, deals and lessons only he has.</li>
+          <li><b>Approves &amp; green-lights</b> — the plan, the cross-promo, what ships.</li>
+          <li><b>Owns his community</b> — DMs, comments &amp; relationships stay his. He keeps control of his own brand.</li>
+          <li><b>Stays authentic</b> — the one thing no one can do for him.</li>
+        </ul>
+        <div class="rload">Time cost: <b>~4–6 hrs / week</b> + his community</div>
+      </div>
+      <div class="rcol team">
+        <div class="rhh"><span class="rbadge">Aidan + Team · Engine</span></div>
+        <h3>What We Do</h3>
+        <ul>
+          <li><b>Strategy &amp; positioning</b> — this system, and keeping it sharp.</li>
+          <li><b>Scripts &amp; question banks</b> — everything Matt reads or riffs on.</li>
+          <li><b>Filming &amp; production</b> — talking-head sessions and cinematic shoots.</li>
+          <li><b>Edit, motion &amp; overlays</b> — the grade, the Crossing Log, the score cards.</li>
+          <li><b>Captions, scheduling &amp; posting</b> — the whole publishing pipeline.</li>
+          <li><b>Cross-promo &amp; new series</b> — the @augustmotorcars lever + what's next.</li>
+        </ul>
+        <div class="rload">We carry: <b>the full production engine</b> · community stays with Matt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- 08 · ROADMAP -->
+<section class="band alt" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">08 — The Roadmap</span>
+      <h2>From Here<br>To Running.</h2>
+      <p class="dek">Three phases from foundation to a self-sustaining machine — with each task tagged by owner so nothing falls through. Click a phase.</p>
+    </div>
+
+    <div class="ptabs reveal d1" id="ptabs">
+      <button class="ptab active" data-p="0">Phase 0 · Foundation</button>
+      <button class="ptab" data-p="1">Phase 1 · Launch</button>
+      <button class="ptab" data-p="2">Phase 2 · Scale</button>
+    </div>
+
+    <div class="reveal d2" id="proadmap"></div>
+  </div>
+</section>
+
+<!-- 09 · MODULES / LIBRARY -->
+<section class="band" id="modules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">09 — The Modules</span>
+      <h2>The Series<br>&amp; The Library.</h2>
+      <p class="dek">The strategy is the operating system; each series is a module that plugs into it. The Crossing is the first one built — click in. More slot in beside it as we go.</p>
+    </div>
+
+    <div class="modgrid reveal d1">
+      <a class="module live" href="the-crossing-creative-direction.html">
+        <span class="mstatus on">● Built · Live</span>
+        <div class="mk">Series 01 · The Soul layer</div>
+        <h3>The Crossing</h3>
+        <p>30 days to row across Okanagan Lake — timed Day 1 vs Day 30. The proof that Matt leads with substance, not flash. Full interactive direction inside.</p>
+        <div class="mopen">Open the module →</div>
+      </a>
+      <a class="module live" href="matt-august-creative-direction.html">
+        <span class="mstatus ref">▤ Reference</span>
+        <div class="mk">The deep strategy deck</div>
+        <h3>The Full Playbook</h3>
+        <p>The 23-page strategic deep-dive — competitive field, all eight franchises, the August Score, the production engine and metrics. The detail beneath this hub.</p>
+        <div class="mopen">Open the deck →</div>
+      </a>
+      <div class="module">
+        <span class="mstatus dev">○ In development</span>
+        <div class="mk">Series 02 · to be chosen</div>
+        <h3>The Next Crossing</h3>
+        <p>The repeatable format — <em>August takes on something hard, from zero, in 30 days.</em> The audience picks it in The Crossing's finale. We build it here next.</p>
+        <div class="mopen">Coming soon</div>
+      </div>
+    </div>
+
+    <div class="reveal d2" style="margin-top:30px;background:#08090a;border:1px solid var(--line);border-radius:14px;padding:26px 28px;">
+      <span class="eyebrow">How the modules relate</span>
+      <p style="margin-top:14px;max-width:820px;color:var(--cream2);font-size:1.05rem;">
+        This page never changes much — it's the <strong>foundation</strong>. The modules are where the work lives and multiplies:
+        a series, a studio batch theme, a campaign. Build once here, then plug in modules forever. That's what makes it bulletproof —
+        and endlessly expandable.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · THE ASK -->
+<section class="band ask" id="ask">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;">
+      <span class="eyebrow center">10 — The Ask</span>
+      <h2 style="margin-top:18px;">Three Green Lights.</h2>
+      <p class="dek" style="margin:20px auto 0;">The system is built. Turning it on takes three commitments from Matt — everything else is on us.</p>
+    </div>
+
+    <div class="asklist reveal d1">
+      <div class="askcard"><div class="an">01</div><h3>The time</h3><p>One studio half-day a month + the phone captures + The Crossing sessions. ~4–6 focused hours a week — the whole engine runs on it.</p></div>
+      <div class="askcard"><div class="an">02</div><h3>The green light</h3><p>Sign off on the vision, the "substance over flash" positioning, and the studio direction — and confirm any personal layers (faith / family) to weave in.</p></div>
+      <div class="askcard"><div class="an">03</div><h3>The cross-promo</h3><p>Let @augustmotorcars feed @mattaugust. The single biggest lever we have for turning 217K warm followers into his audience.</p></div>
+    </div>
+
+    <div class="closer reveal d2">
+      <p class="big-close">The cars made the business famous.<br>This makes the <span class="gold">man</span> matter.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Matt August · Personal Brand Operating System · 2026</span>
+    <span class="mono gold">Ambition Meets Empathy</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var nav=document.getElementById('nav'),bar=document.getElementById('scrollbar');
+  function onScroll(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(sc/max*100)+'%';if(sc>40)nav.classList.add('scrolled');else nav.classList.remove('scrolled');}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){links.classList.toggle('open');});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open');});
+
+  var csr=document.getElementById('csRipples');
+  if(csr){for(var ci=0;ci<6;ci++){var cs=document.createElement('span');cs.style.top=(24+ci*13)+'%';cs.style.animationDuration=(5+ci*1.3)+'s';cs.style.animationDelay=(ci*0.6)+'s';cs.style.opacity=(0.6-ci*0.07);csr.appendChild(cs);}}
+
+  var revs=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(r){ro.observe(r);});
+  }else{revs.forEach(function(r){r.classList.add('in');});}
+
+  var secIds=['why','vision','values','position','crossing','engine','who','modules','ask'];
+  var navA=Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  function setActive(id){navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:'-45% 0px -50% 0px'});
+    secIds.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el);});
+  }
+
+  /* three layers */
+  var layers=document.querySelectorAll('.layer');
+  layers.forEach(function(l){l.addEventListener('click',function(){layers.forEach(function(x){x.classList.remove('active');});l.classList.add('active');});});
+
+  /* engine tabs */
+  var entabs=document.querySelectorAll('.entab'),enpanels=document.querySelectorAll('.enpanel');
+  entabs.forEach(function(t){t.addEventListener('click',function(){var v=t.getAttribute('data-en');
+    entabs.forEach(function(x){x.classList.remove('active');});t.classList.add('active');
+    enpanels.forEach(function(p){p.classList.toggle('show',p.getAttribute('data-en')===v);});});});
+
+  /* question bank */
+  var QBANK=[
+    {cat:'Sales & Closing',qs:[
+      "What's the difference between selling a $40K car and a $400K car?",
+      "How do you read a buyer in the first 60 seconds?",
+      "How do you sell without ever being 'salesy'?",
+      "What do you do when a deal is falling apart in front of you?",
+      "The most expensive mistake a salesperson can make."]},
+    {cat:'Building The Business',qs:[
+      "How do you take a family name and turn it into a brand?",
+      "What did rebranding to August Auto Group actually teach you?",
+      "Why did you sell August Mazda — and what did it free you to do?",
+      "The hardest hire you ever made, and what it taught you.",
+      "One system that changed how the whole business runs."]},
+    {cat:'Money & Deals',qs:[
+      "How do you know when an exotic is actually a good investment?",
+      "The best deal you ever walked away from.",
+      "What do people get wrong about buying their first supercar?",
+      "How do you price something almost no one else has?",
+      "The deal you're most proud of — and why it wasn't the biggest."]},
+    {cat:'Mindset & Mastery',qs:[
+      "What does starting over teach you at this stage of your career?",
+      "How do you stay disciplined once you've already 'made it'?",
+      "The advice you'd give your 25-year-old self.",
+      "How do you handle being genuinely bad at something new?",
+      "What's a daily habit that quietly runs your life?"]},
+    {cat:'Legacy & Giving',qs:[
+      "Why does the Dream Rally matter more to you than any sale?",
+      "What does 'ambition meets empathy' actually mean day to day?",
+      "The story behind starting the Family Foundation.",
+      "What do you want the August name to mean in 50 years?",
+      "Who bet on you early — and how do you pay that forward now?"]},
+    {cat:'Love & Compassion',qs:[
+      "Who in your family shaped how you see the world — and what did they give you?",
+      "The moment that made the Family Foundation feel non-negotiable.",
+      "When everyone wants something from you, how do you know who's real?",
+      "What does loyalty actually mean to you — and who's earned it?",
+      "What's something you've never said out loud about the people you love?"]},
+    {cat:'Cars & The Craft',qs:[
+      "The first car that ever made your heart race — and why.",
+      "A car you will never sell, no matter the offer.",
+      "What most people never understand about what makes an exotic special.",
+      "The story behind the most memorable car that ever came through the lot.",
+      "If you could keep only one car for the rest of your life, what is it?"]},
+    {cat:'Roots & The Okanagan',qs:[
+      "Why build all of this in Kelowna instead of a bigger city?",
+      "What does the Okanagan give you that nowhere else could?",
+      "How has this community shaped who August is?",
+      "The local moment that made you proudest to be from here.",
+      "What do you owe the place that made you?"]},
+    {cat:'Failure & Resilience',qs:[
+      "The lowest moment in the business — and how you came back from it.",
+      "A risk that didn't pay off, and what it actually cost you.",
+      "What do you do on the days you doubt all of it?",
+      "The failure you're most grateful for now.",
+      "How do you keep going when the wins aren't coming?"]}
+  ];
+  var acc=document.getElementById('qAcc');
+  QBANK.forEach(function(c,i){
+    var row=document.createElement('div');row.className='qcatrow'+(i===0?' open':'');
+    var lis=c.qs.map(function(q){return '<li>'+q+'</li>';}).join('');
+    row.innerHTML='<div class="qcathead"><span class="qct">'+c.cat+'</span>'+
+      '<span style="display:flex;align-items:center;gap:14px;"><span class="qcount">'+c.qs.length+' prompts</span><span class="qx">+</span></span></div>'+
+      '<div class="qlist"><ul>'+lis+'</ul></div>';
+    acc.appendChild(row);
+    row.querySelector('.qcathead').addEventListener('click',function(){row.classList.toggle('open');});
+  });
+  var flat=[];QBANK.forEach(function(c){c.qs.forEach(function(q){flat.push({c:c.cat,q:q});});});
+  var qBig=document.getElementById('qBig'),qCat=document.getElementById('qCat'),lastIdx=0;
+  document.getElementById('qShuffle').addEventListener('click',function(){
+    var i=lastIdx;while(i===lastIdx){i=Math.floor(Math.random()*flat.length);}lastIdx=i;
+    qBig.style.opacity=0;
+    setTimeout(function(){
+      qBig.innerHTML='<span class="qcat">'+flat[i].c+'</span>'+flat[i].q;
+      qBig.style.transition='opacity .3s';qBig.style.opacity=1;
+    },140);
+  });
+
+  /* responsibility tabs */
+  var rtabs=document.querySelectorAll('.rtab'),board=document.getElementById('rboard');
+  var mattCol=board.querySelector('.rcol.matt'),teamCol=board.querySelector('.rcol.team');
+  rtabs.forEach(function(t){t.addEventListener('click',function(){
+    var v=t.getAttribute('data-r');rtabs.forEach(function(x){x.classList.remove('active');});t.classList.add('active');
+    if(v==='0'){board.style.gridTemplateColumns='1fr 1fr';mattCol.style.display='';teamCol.style.display='';}
+    else if(v==='1'){board.style.gridTemplateColumns='1fr';mattCol.style.display='';teamCol.style.display='none';}
+    else if(v==='2'){board.style.gridTemplateColumns='1fr';mattCol.style.display='none';teamCol.style.display='';}
+    else if(v==='3'){board.style.gridTemplateColumns='1fr';mattCol.style.display='none';teamCol.style.display='none';
+      if(!document.getElementById('sharedCol')){var s=document.createElement('div');s.id='sharedCol';s.className='rcol';s.style.borderTop='2px solid var(--green)';
+        s.innerHTML='<div class="rhh"><span class="rbadge" style="background:rgba(127,220,160,.14);color:var(--green)">Shared · together</span></div><h3>Shared Calls</h3>'+
+        '<ul style="list-style:none;">'+
+        '<li style="position:relative;padding:10px 0 10px 24px;border-bottom:1px solid rgba(255,255,255,.05)"><b>Which series &amp; topics</b> we take on next.</li>'+
+        '<li style="position:relative;padding:10px 0 10px 24px;border-bottom:1px solid rgba(255,255,255,.05)"><b>The monthly review</b> — what worked, what scales.</li>'+
+        '<li style="position:relative;padding:10px 0 10px 24px;border-bottom:1px solid rgba(255,255,255,.05)"><b>The quarterly plan</b> &amp; big brand moves.</li>'+
+        '<li style="position:relative;padding:10px 0 10px 24px"><b>Partnerships &amp; press</b> worth Matt\'s time.</li>'+
+        '</ul>';board.appendChild(s);
+        var lis=s.querySelectorAll('li');lis.forEach(function(li){var d=document.createElement('span');d.style.cssText='position:absolute;left:0;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--green)';li.prepend(d);});
+      }
+      document.getElementById('sharedCol').style.display='';
+    }
+    if(v!=='3'&&document.getElementById('sharedCol'))document.getElementById('sharedCol').style.display='none';
+  });});
+
+  /* roadmap */
+  var PHASES=[
+    {name:'Foundation',when:'Weeks 1–4',goal:'Lock the system, build the kit, prep the first shoots.',tasks:[
+      {o:'both',t:'<b>Lock this system</b> — vision, values, "substance over flash", positioning.'},
+      {o:'team',t:'<b>Optimize @mattaugust</b> — bio, highlights, link, pinned posts.'},
+      {o:'team',t:'<b>Build the brand kit</b> — overlays, grade, the Crossing Log + score-card templates.'},
+      {o:'team',t:'<b>Set the studio</b> — backdrop, lights, cameras, teleprompter; script the first batch.'},
+      {o:'matt',t:'<b>Buy the scull, book the coach</b> — prep The Crossing (Chapter 00 is the purchase).'},
+      {o:'matt',t:'<b>First phone captures</b> — start banking journals &amp; first-looks now.'}
+    ]},
+    {name:'Launch',when:'Weeks 5–8',goal:'Go live across both modes and turn on the reach lever.',tasks:[
+      {o:'matt',t:'<b>First studio batch day</b> — 8–12 authority pieces in one session.'},
+      {o:'both',t:'<b>Launch The Crossing</b> — the manifesto + Day 1 benchmark drop.'},
+      {o:'team',t:'<b>Hit cadence</b> — 3 posts/week + daily Stories, atomized from the batch.'},
+      {o:'both',t:'<b>Turn on cross-promo</b> — @augustmotorcars teases the man &amp; the series.'},
+      {o:'team',t:'<b>Start newsletter capture</b> — begin owning the audience off-platform.'},
+      {o:'both',t:'<b>Agree the metrics</b> that matter — Matt keeps the pulse on his own numbers.'}
+    ]},
+    {name:'Scale',when:'Weeks 9–12+',goal:'Double down on winners, add depth, open the next module.',tasks:[
+      {o:'team',t:'<b>Double down</b> on the formats the data rewards; cut what doesn\'t.'},
+      {o:'team',t:'<b>Add franchises</b> — Operator\'s Notes, From the Lot, Founder\'s Table clips.'},
+      {o:'both',t:'<b>First PR / partner push</b> — pitch Matt as a podcast guest &amp; media voice.'},
+      {o:'both',t:'<b>Pick Series 02</b> — from The Crossing\'s finale poll; build the next module.'},
+      {o:'both',t:'<b>Launch the newsletter</b> properly &amp; review the quarter together.'},
+      {o:'matt',t:'<b>Plan an IRL activation</b> around the Dream Rally.'}
+    ]}
+  ];
+  var pr=document.getElementById('proadmap');
+  var ownerLabel={matt:'Matt',team:'Team',both:'Shared'};
+  PHASES.forEach(function(ph,i){
+    var panel=document.createElement('div');panel.className='ppanel'+(i===0?' show':'');panel.setAttribute('data-p',i);
+    var tasks=ph.tasks.map(function(t){return '<div class="ptask"><span class="owner '+t.o+'">'+ownerLabel[t.o]+'</span><div class="ptx">'+t.t+'</div></div>';}).join('');
+    panel.innerHTML='<div class="pmeta"><h3>Phase '+i+' · '+ph.name+'</h3><span class="pwhen">'+ph.when+'</span></div>'+
+      '<p class="muted" style="margin:-8px 0 20px;max-width:640px;">'+ph.goal+'</p>'+tasks;
+    pr.appendChild(panel);
+  });
+  var ptabs=document.querySelectorAll('.ptab');
+  ptabs.forEach(function(t){t.addEventListener('click',function(){var v=t.getAttribute('data-p');
+    ptabs.forEach(function(x){x.classList.remove('active');});t.classList.add('active');
+    document.querySelectorAll('.ppanel').forEach(function(p){p.classList.toggle('show',p.getAttribute('data-p')===v);});});});
+
+})();
+</script>
+</body>
+</html>

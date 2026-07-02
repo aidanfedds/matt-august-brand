@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Crossing — Matt August · Series 01 Creative Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#0c0c0d;
+  --char:#141413;
+  --char2:#1c1c1a;
+  --char3:#232320;
+  --cream:#fdf4e0;
+  --cream2:#e9e2d0;
+  --gold:#efa201;
+  --gold2:#ffbf36;
+  --goldd:#c98306;
+  --gray:#b9b9b7;
+  --gray2:#84837f;
+  --gray3:#57564f;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.14);
+  --water:#0e1417;
+  --water2:#10171b;
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--cream);
+  background:var(--ink);
+  line-height:1.6;
+  font-size:17px;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink);}
+
+/* ---------- type ---------- */
+.os{font-family:'Oswald',sans-serif;}
+.mono{font-family:'Fira Code',monospace;}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;line-height:.98;letter-spacing:.005em;}
+.eyebrow{
+  font-family:'Fira Code',monospace;font-size:11.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.9em;
+}
+.eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor;display:inline-block;}
+.eyebrow.center{justify-content:center;}
+.gold{color:var(--gold);}
+.gold2{color:var(--gold2);}
+.muted{color:var(--gray);}
+.muted2{color:var(--gray2);}
+em{font-style:italic;color:var(--gold2);}
+strong{font-weight:600;color:#fff;}
+a{color:inherit;text-decoration:none;}
+
+/* ---------- layout ---------- */
+section{position:relative;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,60px);}
+.band{padding:clamp(72px,11vw,150px) 0;position:relative;}
+.band.tight{padding:clamp(54px,7vw,96px) 0;}
+.sec-head{margin-bottom:clamp(34px,5vw,64px);}
+.sec-head h2{font-size:clamp(2.1rem,6vw,4.3rem);margin-top:18px;}
+.sec-head p.dek{max-width:640px;margin-top:20px;color:var(--gray);font-size:clamp(1rem,1.6vw,1.18rem);}
+.secno{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:.2em;color:var(--gray3);}
+
+.alt{background:linear-gradient(180deg,var(--char) 0%,var(--ink) 100%);}
+.alt2{background:var(--char);}
+.hair{height:1px;background:var(--line);border:none;}
+
+/* progress bar */
+#scrollbar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--goldd),var(--gold2));z-index:200;transition:width .08s linear;}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:150;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(22px,5vw,60px);
+  background:rgba(12,12,13,0);transition:background .35s ease,padding .35s ease,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(12,12,13,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding-top:12px;padding-bottom:12px;}
+.brandmark{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:15px;display:flex;align-items:center;gap:10px;}
+.brandmark .dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px 1px var(--gold);}
+.brandmark .sub{color:var(--gray2);font-family:'Fira Code',monospace;font-weight:400;letter-spacing:.16em;font-size:10.5px;text-transform:uppercase;}
+.navlinks{display:flex;gap:26px;align-items:center;}
+.navlinks a{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gray2);transition:color .2s;position:relative;padding:4px 0;}
+.navlinks a:hover{color:var(--cream);}
+.navlinks a.active{color:var(--gold);}
+.navlinks a.active::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1.5px;background:var(--gold);}
+.navcta{border:1px solid var(--gold);color:var(--gold)!important;padding:8px 16px!important;border-radius:40px;transition:all .22s;}
+.navcta:hover{background:var(--gold);color:var(--ink)!important;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.burger span{width:24px;height:2px;background:var(--cream);transition:.3s;}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;padding:120px 0 60px;
+  background:radial-gradient(120% 90% at 50% 118%,rgba(239,162,1,.22) 0%,rgba(239,162,1,.05) 32%,transparent 58%),
+             linear-gradient(180deg,#07090b 0%,#0b0f12 46%,#0c0c0d 100%);}
+.hero .glow{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);width:80vw;height:44vh;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(255,191,54,.34),transparent 70%);filter:blur(18px);
+  animation:dawn 8s ease-in-out infinite;pointer-events:none;}
+@keyframes dawn{0%,100%{opacity:.72;transform:translateX(-50%) scaleY(1);}50%{opacity:1;transform:translateX(-50%) scaleY(1.08);}}
+.ripples{position:absolute;left:0;right:0;bottom:0;height:34vh;pointer-events:none;overflow:hidden;opacity:.5;}
+.ripples span{position:absolute;left:-20%;right:-20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,191,54,.5),transparent);animation:drift linear infinite;}
+@keyframes drift{0%{transform:translateX(-40px);opacity:0;}20%{opacity:.8;}100%{transform:translateX(40px);opacity:0;}}
+.hero-inner{position:relative;z-index:3;}
+.hero .kicker{margin-bottom:26px;}
+.hero h1{font-size:clamp(4rem,17vw,13rem);font-weight:700;line-height:.86;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff 20%,#f6e9c9 55%,#e9b23c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .lede{font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.36em;
+  font-size:clamp(.85rem,2.4vw,1.4rem);color:var(--gold2);margin-top:22px;padding-left:.36em;}
+.hero .logline{max-width:600px;margin-top:30px;font-size:clamp(1.02rem,1.7vw,1.24rem);color:var(--cream2);line-height:1.62;}
+.hero-foot{position:absolute;left:0;right:0;bottom:26px;z-index:3;}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.scrollcue{font-family:'Fira Code',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray2);display:flex;align-items:center;gap:10px;}
+.scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s ease-in-out infinite;}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.7);}50%{opacity:1;transform:scaleY(1);}}
+.logticker{font-family:'Fira Code',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);
+  border:1px solid var(--line2);border-radius:40px;padding:9px 16px;display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.25);}
+.logticker b{color:var(--gold);font-weight:600;}
+.logticker .pip{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pip 1.4s ease-in-out infinite;}
+@keyframes pip{0%,100%{opacity:.35;}50%{opacity:1;box-shadow:0 0 10px var(--gold);}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}.reveal.d2{transition-delay:.16s;}.reveal.d3{transition-delay:.24s;}.reveal.d4{transition-delay:.32s;}.reveal.d5{transition-delay:.4s;}
+
+/* ---------- pull / statement ---------- */
+.statement{font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;line-height:1.06;letter-spacing:.005em;
+  font-size:clamp(1.7rem,4.8vw,3.4rem);}
+.statement .gold{font-weight:600;}
+.logline-lg{font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1.5;font-weight:400;color:var(--cream2);}
+
+/* ---------- cards / grids ---------- */
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.card{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:26px 26px;transition:border-color .25s,transform .25s,background .25s;}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);}
+.card.accent{border-top:2px solid var(--gold);}
+.card .cn{font-family:'Fira Code',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--gray2);text-transform:uppercase;}
+.card h3{font-size:1.3rem;margin:12px 0 9px;letter-spacing:.02em;}
+.card h4{font-size:1.05rem;margin:10px 0 7px;letter-spacing:.03em;color:var(--gold2);}
+.card p{font-size:.95rem;color:var(--gray);}
+.ico{width:42px;height:42px;border-radius:11px;background:rgba(239,162,1,.1);border:1px solid rgba(239,162,1,.3);display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;color:var(--gold);font-size:1.2rem;}
+
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+.reason{background:var(--char);padding:30px 30px;transition:background .25s;}
+.reason:hover{background:var(--char2);}
+.reason .rn{font-family:'Fira Code',monospace;color:var(--gold);font-size:12px;letter-spacing:.16em;}
+.reason h3{font-size:1.28rem;margin:12px 0 10px;letter-spacing:.02em;}
+.reason p{font-size:.95rem;color:var(--gray);}
+
+/* ---------- day slider / hook ---------- */
+.hookwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+.bignum{display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 26px;}
+.bignum .b{flex:1;min-width:150px;}
+.bignum .lab{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray2);margin-bottom:6px;}
+.bignum .val{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.9;color:var(--gold);}
+.bignum .val.dim{color:var(--gray);opacity:.55;}
+.bignum .sub{font-size:.82rem;color:var(--gray2);margin-top:6px;}
+
+.sliderbox{background:var(--char2);border:1px solid var(--line2);border-radius:16px;padding:30px 30px 26px;}
+.sliderbox .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.sliderbox .dayn{font-family:'Oswald';font-weight:600;font-size:2.4rem;color:var(--cream);letter-spacing:.02em;}
+.sliderbox .dayn small{font-size:1rem;color:var(--gray2);font-weight:400;}
+.sliderbox .feelpill{font-family:'Fira Code';font-size:11px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(239,162,1,.4);border-radius:30px;padding:5px 12px;text-transform:uppercase;}
+.track{margin:22px 0 6px;position:relative;height:8px;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(239,162,1,.15));}
+.track .fill{position:absolute;left:0;top:0;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--goldd),var(--gold2));width:0;}
+.track .boat{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:18px;filter:drop-shadow(0 0 6px rgba(255,191,54,.6));transition:left .05s linear;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin-top:6px;}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:20px;background:rgba(255,255,255,.14);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);margin-top:-9px;box-shadow:0 0 0 1px var(--gold),0 4px 12px rgba(0,0,0,.5);}
+input[type=range]::-moz-range-track{height:4px;border-radius:20px;background:rgba(255,255,255,.14);}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+.slreadout{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+.slreadout .m{border-top:1px solid var(--line);padding-top:12px;}
+.slreadout .mk{font-family:'Fira Code';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);}
+.slreadout .mv{font-family:'Oswald';font-weight:600;font-size:1.5rem;color:var(--cream);margin-top:3px;}
+.slreadout .mv .d{font-size:.72rem;color:var(--gold);font-family:'Fira Code';font-weight:500;margin-left:4px;letter-spacing:0;}
+.slnote{margin-top:20px;font-size:.9rem;color:var(--gray);min-height:2.4em;border-left:2px solid var(--gold);padding-left:14px;}
+
+/* the crossing log card */
+.logcard{background:#08090a;border:1px solid var(--line2);border-radius:14px;padding:24px 24px;font-family:'Fira Code',monospace;position:relative;overflow:hidden;}
+.logcard::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--goldd),var(--gold2),transparent);}
+.logcard .lh{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+.logcard .lh .cross{color:var(--gray2);}
+.logrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px;}
+.logrow:last-child{border-bottom:none;}
+.logrow .k{color:var(--gray2);letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;}
+.logrow .v{color:var(--cream);font-weight:500;letter-spacing:.04em;}
+.logrow .v .delta{color:#7fdca0;margin-left:8px;font-size:10.5px;}
+.logrow.hero-row .v{color:var(--gold2);font-size:15px;}
+
+/* ---------- chapter timeline ---------- */
+.chapnav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;}
+.chaptab{flex:1;min-width:130px;background:var(--char2);border:1px solid var(--line);border-radius:12px;padding:16px 16px;cursor:pointer;transition:all .25s;text-align:left;}
+.chaptab:hover{border-color:var(--line2);}
+.chaptab.active{background:linear-gradient(180deg,rgba(239,162,1,.14),rgba(239,162,1,.03));border-color:var(--gold);}
+.chaptab .cw{display:block;font-family:'Fira Code';font-size:10px;letter-spacing:.14em;color:var(--gray2);text-transform:uppercase;}
+.chaptab.active .cw{color:var(--gold);}
+.chaptab .ct{display:block;font-family:'Oswald';font-weight:600;text-transform:uppercase;font-size:1.02rem;letter-spacing:.02em;margin-top:6px;line-height:1.05;}
+.chappanel{display:none;animation:fade .4s ease;}
+.chappanel.show{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.chapgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start;}
+.chapgrid .big{font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:4px 0 16px;}
+.chapbeat{font-family:'Fira Code';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.chapgrid p{color:var(--gray);margin-bottom:16px;font-size:1rem;}
+.chaplist{list-style:none;}
+.chaplist li{position:relative;padding-left:24px;margin-bottom:14px;font-size:.95rem;color:var(--cream2);}
+.chaplist li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.chaplist li b{color:#fff;}
+.emobox{background:#08090a;border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:0 12px 12px 0;padding:20px 22px;margin-top:20px;}
+.emobox .el{font-family:'Fira Code';font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.emobox p{color:var(--cream);font-size:1.02rem;margin:0;font-style:italic;}
+
+/* ---------- format list ---------- */
+.fmt{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line);transition:padding-left .25s;}
+.fmt:hover{padding-left:12px;}
+.fmt:last-child{border-bottom:none;}
+.fmt .fno{font-family:'Oswald';font-weight:600;font-size:1.7rem;color:var(--gold);opacity:.5;min-width:44px;}
+.fmt .fbody h3{font-size:1.24rem;letter-spacing:.02em;}
+.fmt .fbody p{color:var(--gray);font-size:.95rem;margin-top:5px;max-width:640px;}
+.fmt .ftag{font-family:'Fira Code';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(239,162,1,.35);border-radius:30px;padding:6px 13px;white-space:nowrap;}
+
+/* ---------- schedule ---------- */
+.wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px;}
+.wtab{font-family:'Fira Code';font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray2);
+  border:1px solid var(--line);border-radius:40px;padding:10px 20px;cursor:pointer;transition:all .22s;background:var(--char2);}
+.wtab:hover{color:var(--cream);border-color:var(--line2);}
+.wtab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
+.wpanel{display:none;}
+.wpanel.show{display:block;animation:fade .4s ease;}
+.wtheme{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.wtheme h3{font-size:1.7rem;letter-spacing:.02em;}
+.wtheme .wt-sub{color:var(--gray);font-size:.98rem;}
+.wcal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.wday{background:var(--char2);border:1px solid var(--line);border-radius:11px;padding:13px 12px;min-height:132px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;}
+.wday:hover{border-color:var(--line2);transform:translateY(-2px);}
+.wday .dn{font-family:'Fira Code';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray2);margin-bottom:9px;}
+.wday .post{margin-top:auto;}
+.wday .ptype{font-family:'Fira Code';font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:5px;display:inline-block;margin-bottom:6px;}
+.pt-reel{background:rgba(239,162,1,.16);color:var(--gold2);}
+.pt-feed{background:rgba(120,160,255,.14);color:#9db8ff;}
+.pt-story{background:rgba(255,255,255,.08);color:var(--gray);}
+.pt-hero{background:var(--gold);color:var(--ink);}
+.wday .pname{font-family:'Oswald';font-weight:500;text-transform:uppercase;font-size:.9rem;line-height:1.1;letter-spacing:.02em;}
+.wday.rest{opacity:.5;}
+.wday.rest .pname{color:var(--gray2);font-weight:400;}
+.wlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-family:'Fira Code';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray2);}
+.wlegend span{display:flex;align-items:center;gap:7px;}
+.wlegend i{width:11px;height:11px;border-radius:3px;display:inline-block;}
+
+/* ---------- capture kit ---------- */
+.capgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.capcard{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:18px;align-items:flex-start;}
+.capcard .cnum{font-family:'Oswald';font-weight:600;font-size:1.5rem;color:var(--ink);background:var(--gold);width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.capcard h3{font-size:1.14rem;letter-spacing:.02em;margin-bottom:7px;}
+.capcard p{font-size:.92rem;color:var(--gray);}
+.capcard .spec{font-family:'Fira Code';font-size:10px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;margin-top:9px;display:block;}
+.rulebox{background:linear-gradient(120deg,rgba(239,162,1,.12),rgba(239,162,1,.02));border:1px solid rgba(239,162,1,.3);border-radius:16px;padding:30px 32px;margin-top:26px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;}
+.rulebox .rw-n{font-family:'Oswald';font-weight:700;font-size:clamp(2.4rem,6vw,4rem);color:var(--gold);line-height:.9;}
+.rulebox .rw-t h3{font-size:1.4rem;letter-spacing:.02em;margin-bottom:8px;}
+.rulebox .rw-t p{color:var(--cream2);max-width:560px;}
+
+.gearline{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.gearline .g{font-family:'Fira Code';font-size:11px;letter-spacing:.06em;color:var(--gray);border:1px solid var(--line2);border-radius:30px;padding:8px 15px;}
+.gearline .g b{color:var(--gold);}
+
+/* ---------- look & voice ---------- */
+.lookgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.swatchrow{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:8px;}
+.swatch{flex:1;height:88px;display:flex;flex-direction:column;justify-content:flex-end;padding:9px 11px;}
+.swatch .sn{font-family:'Fira Code';font-size:8.5px;letter-spacing:.06em;}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+.dodont ul{list-style:none;}
+.dodont li{font-size:.92rem;padding:7px 0 7px 22px;position:relative;color:var(--cream2);}
+.do li::before{content:"✓";position:absolute;left:0;color:#7fdca0;font-family:'Fira Code';}
+.dont li::before{content:"✕";position:absolute;left:0;color:#e06a5a;font-family:'Fira Code';}
+.captionex{background:#08090a;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:16px;}
+.captionex .cx-lab{font-family:'Fira Code';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.captionex p{font-size:.98rem;color:var(--cream2);line-height:1.6;font-style:italic;}
+.captionex .cx-cta{color:var(--gray2);font-style:normal;font-size:.86rem;margin-top:8px;}
+
+/* ---------- payoff ---------- */
+.payoff{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.pstat{text-align:left;}
+.pstat .pk{font-family:'Fira Code';font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray2);margin-bottom:10px;}
+.pstat .pv{font-family:'Oswald';font-weight:600;font-size:1.28rem;letter-spacing:.02em;color:var(--gold);line-height:1.1;}
+.pstat p{font-size:.9rem;color:var(--gray);margin-top:8px;}
+
+.franchise-note{background:linear-gradient(120deg,var(--char2),var(--char));border:1px solid var(--line2);border-radius:18px;padding:clamp(30px,4vw,48px);margin-top:34px;text-align:center;}
+.franchise-note .fn-eye{margin-bottom:18px;}
+.franchise-note h3{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.05;}
+.franchise-note p{max-width:640px;margin:16px auto 0;color:var(--gray);}
+.seasonrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+.season{font-family:'Fira Code';font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:30px;padding:9px 16px;color:var(--gray);}
+.season.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
+
+/* ---------- ask ---------- */
+.ask{background:radial-gradient(120% 100% at 50% 0%,rgba(239,162,1,.14),transparent 55%),var(--ink);text-align:center;}
+.asklist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;text-align:left;}
+.askcard{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:28px;}
+.askcard .an{font-family:'Oswald';font-weight:700;font-size:2.2rem;color:var(--gold);line-height:1;}
+.askcard h3{font-size:1.16rem;margin:12px 0 8px;letter-spacing:.02em;}
+.askcard p{font-size:.92rem;color:var(--gray);}
+.closer{margin-top:60px;}
+.closer .big-close{font-family:'Oswald';font-weight:300;text-transform:uppercase;line-height:1.04;font-size:clamp(1.8rem,5.2vw,3.6rem);}
+.closer .big-close .gold{font-weight:600;}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0;}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+footer .mono{font-family:'Fira Code';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray2);}
+
+.disc{font-family:'Fira Code';font-size:10px;letter-spacing:.06em;color:var(--gray3);text-transform:uppercase;margin-top:14px;}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .navlinks{display:none;}
+  .burger{display:flex;}
+  .navlinks.open{display:flex;position:fixed;top:60px;left:0;right:0;flex-direction:column;background:rgba(12,12,13,.97);
+    backdrop-filter:blur(14px);padding:22px clamp(22px,5vw,60px);gap:18px;border-bottom:1px solid var(--line);}
+  .hookwrap,.chapgrid,.lookgrid,.capgrid{grid-template-columns:1fr;gap:26px;}
+  .g3,.g4,.payoff,.asklist{grid-template-columns:1fr 1fr;}
+  .reasons{grid-template-columns:1fr;}
+  .wcal{grid-template-columns:repeat(2,1fr);}
+  .fmt{grid-template-columns:auto 1fr;}
+  .fmt .ftag{grid-column:2;justify-self:start;}
+}
+@media(max-width:560px){
+  body{font-size:16px;}
+  .g2,.g3,.g4,.payoff,.asklist,.dodont{grid-template-columns:1fr;}
+  .wcal{grid-template-columns:1fr;}
+  .bignum .val{font-size:3rem;}
+  .hero .lede{letter-spacing:.22em;}
+  .rulebox,.capcard{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="scrollbar"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a href="#top" class="brandmark"><span class="dot"></span>August <span class="sub">/ The Crossing</span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="index.html" style="color:var(--gold2)">← Brand OS</a>
+    <a href="#premise">Premise</a>
+    <a href="#hook">The Hook</a>
+    <a href="#arc">The Arc</a>
+    <a href="#content">Content</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#capture">Capture Kit</a>
+    <a href="#ask" class="navcta">The Ask</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="ripples" id="ripples"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow kicker">Matt August · Personal Brand · Series No. 01</div>
+    <h1>The<br>Crossing</h1>
+    <div class="lede">30 Days · One Lake · From Zero</div>
+    <p class="logline">
+      A third-generation dealer who spent his life mastering the road buys a single rowing scull —
+      and gives himself 30 days to row across Okanagan Lake. Timed on Day&nbsp;1. Timed again on Day&nbsp;30.
+      <em>The gap between those two numbers is the whole story.</em>
+    </p>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div class="scrollcue"><span class="ln"></span> Scroll to read the direction</div>
+      <div class="logticker"><span class="pip"></span> The Crossing · Log <b>Day 01 / 30</b> · Status: <b>Committed</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 · PREMISE ============ -->
+<section class="band" id="premise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">01 — The Premise</span>
+      <h2>One Man.<br>One Lake.<br><span class="gold">Thirty Days.</span></h2>
+      <p class="dek">Matt has told the world he can master a business. This series shows him mastering something he's genuinely bad at on Day 1 — on purpose, in public, on his own lake.</p>
+    </div>
+
+    <div class="reveal d1" style="max-width:900px;">
+      <p class="logline-lg">
+        The premise is deliberately simple, which is why it travels. Matt announces a public challenge:
+        <strong>learn to row, and cross Okanagan Lake.</strong> He buys the scull on camera, rows it badly the first day,
+        and posts the humbling time. Then he trains — a few mornings a week for a month — and the audience watches a
+        successful, put-together operator become a beginner again, struggle, and slowly get good.
+      </p>
+      <p class="logline-lg" style="margin-top:20px;">
+        On Day 30 he rows the same crossing at dawn and posts the new time next to the old one.
+        <em>Nobody has to understand rowing to feel that.</em>
+      </p>
+    </div>
+
+    <div class="grid g3 reveal d2" style="margin-top:52px;">
+      <div class="card accent">
+        <div class="ico">↔</div>
+        <h3>A Clean Metaphor</h3>
+        <p>Discipline, humility, reps, the compounding of small daily work — the exact "operator" story told through sweat, not a single business slide. He <em>shows</em> what he usually has to claim.</p>
+      </div>
+      <div class="card accent">
+        <div class="ico">◐</div>
+        <h3>Built to Serialize</h3>
+        <p>Day 1 → Day 30 is a binge arc with a built-in scoreboard. People come back to see if he makes it. Retention is engineered into the concept, not bolted on after.</p>
+      </div>
+      <div class="card accent">
+        <div class="ico">♦</div>
+        <h3>White Space</h3>
+        <p>Nobody in the exotic-car world is rowing across a lake at 5am. It's unmistakably <strong>his</strong> — the territory that finally separates <em>@mattaugust</em> from <em>@augustmotorcars</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- ============ 02 · WHY IT'S BULLETPROOF ============ -->
+<section class="band alt" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">02 — Why It Works For The Brand</span>
+      <h2>Why This Is<br>Bulletproof.</h2>
+      <p class="dek">Every reason a personal-brand series usually fails — burnout, vanity, "why should I care" — this concept answers before we shoot a single frame.</p>
+    </div>
+
+    <div class="reasons reveal d1">
+      <div class="reason">
+        <span class="rn">REASON 01</span>
+        <h3>The Okanagan is the brand</h3>
+        <p>The lake is the single most iconic thing about Kelowna. Rowing across it plants Matt's flag on his home turf — every frame quietly sells the Okanagan lifestyle he's already tied to.</p>
+      </div>
+      <div class="reason">
+        <span class="rn">REASON 02</span>
+        <h3>Vulnerability is the moat</h3>
+        <p>The luxury-car world is wall-to-wall flex. A guy who's genuinely bad at something on Day 1 is disarming, human, and impossible not to root for. This is "ambition meets empathy" in physical form.</p>
+      </div>
+      <div class="reason">
+        <span class="rn">REASON 03</span>
+        <h3>A quantified payoff</h3>
+        <p>The time trial hands the audience a scoreboard. Numbers make the transformation real, shareable and debatable — and they fit the spec-sheet aesthetic the brand already owns.</p>
+      </div>
+      <div class="reason">
+        <span class="rn">REASON 04</span>
+        <h3>It earns the authority</h3>
+        <p>You can't lecture people into believing you're disciplined. You can show them 30 straight days on cold water at dawn. The "operator" positioning gets <em>demonstrated</em>, never claimed.</p>
+      </div>
+      <div class="reason">
+        <span class="rn">REASON 05</span>
+        <h3>Low burden, high output</h3>
+        <p>Matt trains anyway — he just films it. A fixed 3-minute capture routine per session (§07) hands the team everything. No studio days, no scripts, no disruption to the business.</p>
+      </div>
+      <div class="reason">
+        <span class="rn">REASON 06</span>
+        <h3>It's a repeatable format</h3>
+        <p>"The Crossing" is <strong>Series 01</strong> of a franchise — <em>August takes on X in 30 days.</em> Nail this and the template runs forever. We're not building one series; we're building a show.</p>
+      </div>
+    </div>
+
+    <div class="reveal d2" style="margin-top:44px;background:#08090a;border:1px solid var(--line);border-radius:16px;padding:clamp(26px,4vw,44px);">
+      <span class="eyebrow">Where it ladders into the existing strategy</span>
+      <p class="statement" style="margin-top:18px;">
+        The core deck put Matt's hero angle on <span class="gold">automotive authority</span>. The Crossing feeds the pillars beneath it —
+        <span class="gold">The Life</span> and <span class="gold">The Legacy</span> — giving the personal account a soul the business feed can't carry.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · THE HOOK (interactive) ============ -->
+<section class="band" id="hook">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">03 — The Hook</span>
+      <h2>Day One vs.<br>Day Thirty.</h2>
+      <p class="dek">Drag the slider. This is the exact feeling the whole series is engineered to deliver — the distance between where he starts and where he ends. <span class="muted2">(Numbers illustrative — we replace them with Matt's real data.)</span></p>
+    </div>
+
+    <div class="hookwrap">
+      <div class="reveal d1">
+        <div class="bignum">
+          <div class="b">
+            <div class="lab">Day 01 — The Benchmark</div>
+            <div class="val dim">41:06</div>
+            <div class="sub">Flailing. Off-line. Humbling. Posted anyway — that's the point.</div>
+          </div>
+          <div class="b">
+            <div class="lab">Day 30 — The Crossing</div>
+            <div class="val">19:48</div>
+            <div class="sub">Same lake. Same man. Dawn. Clean. Earned.</div>
+          </div>
+        </div>
+        <p class="statement" style="font-size:clamp(1.4rem,3.4vw,2.3rem);">
+          "Everyone sees the finish.<br><span class="gold">Nobody sees the 30 days.</span>"
+        </p>
+        <p class="muted" style="margin-top:18px;max-width:520px;">
+          That line is the series thesis and a caption we can run on Day 1. The Crossing exists to make the
+          invisible middle — the reps nobody posts — the actual content.
+        </p>
+      </div>
+
+      <div class="reveal d2">
+        <div class="sliderbox">
+          <div class="top">
+            <div class="dayn">Day <span id="dayNum">01</span><small> / 30</small></div>
+            <div class="feelpill" id="feelPill">Feel 2/10</div>
+          </div>
+          <div class="track">
+            <div class="fill" id="trackFill"></div>
+            <div class="boat" id="boat" style="left:0%;">🚣</div>
+          </div>
+          <input type="range" min="1" max="30" value="1" id="daySlider" aria-label="Training day">
+          <div class="slreadout">
+            <div class="m"><div class="mk">Crossing Time</div><div class="mv" id="mTime">41:06</div></div>
+            <div class="m"><div class="mk">Stroke Rate</div><div class="mv" id="mRate">18<span style="font-size:.7rem;color:var(--gray2)"> s/m</span></div></div>
+            <div class="m"><div class="mk">vs. Day 1</div><div class="mv" id="mDelta" style="color:var(--gold)">—</div></div>
+          </div>
+          <div class="slnote" id="slNote">Day 1. He buys the scull, launches, and gets humbled by his own lake. The clock starts here.</div>
+        </div>
+
+        <div class="logcard" style="margin-top:18px;">
+          <div class="lh"><span>The Crossing · Log</span><span class="cross" id="logDay">Day 01 / 30</span></div>
+          <div class="logrow"><span class="k">Distance</span><span class="v">≈ 3.0 KM</span></div>
+          <div class="logrow hero-row"><span class="k">Time</span><span class="v" id="logTime">41:06 <span class="delta" id="logDelta"></span></span></div>
+          <div class="logrow"><span class="k">Stroke Rate</span><span class="v" id="logRate">18 s/m</span></div>
+          <div class="logrow"><span class="k">Condition</span><span class="v">Glass · Dawn · 6°C</span></div>
+          <div class="logrow"><span class="k">Feel</span><span class="v" id="logFeel">2 / 10</span></div>
+        </div>
+        <p class="disc">↑ This gold-on-black card is the series' signature device — the "August Score" of The Crossing. It appears on every post as an end-card or carousel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- ============ 04 · THE ARC (interactive chapters) ============ -->
+<section class="band alt" id="arc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">04 — The Series Arc</span>
+      <h2>Five Chapters.<br>One Transformation.</h2>
+      <p class="dek">A launch plus four weekly chapters. Each has a title, an emotional beat, and its hero moment. Click through them — this is the story we're actually telling.</p>
+    </div>
+
+    <div class="chapnav reveal d1" id="chapnav">
+      <button class="chaptab active" data-ch="0"><span class="cw">Launch · Day 0–1</span><span class="ct">The Line<br>In The Water</span></button>
+      <button class="chaptab" data-ch="1"><span class="cw">Week 1</span><span class="ct">The<br>Humbling</span></button>
+      <button class="chaptab" data-ch="2"><span class="cw">Week 2</span><span class="ct">The<br>Grind</span></button>
+      <button class="chaptab" data-ch="3"><span class="cw">Week 3</span><span class="ct">The<br>Turn</span></button>
+      <button class="chaptab" data-ch="4"><span class="cw">Week 4 · Finale</span><span class="ct">The<br>Crossing</span></button>
+    </div>
+
+    <div class="reveal d2">
+      <!-- CH 0 -->
+      <div class="chappanel show" data-ch="0">
+        <div class="chapgrid">
+          <div>
+            <span class="chapbeat">Beat · The Humbling Declaration</span>
+            <div class="big os">The Line In The Water</div>
+            <p>The public commitment. Matt says out loud what he's going to do, buys the scull, and rows the first crossing — badly. He posts the Day 1 time <em>because</em> it's embarrassing. Staking the claim in front of 24K people is what makes the next 30 days matter.</p>
+            <ul class="chaplist">
+              <li><b>The Manifesto Reel</b> — "I've sold $90M in cars. I can't row across my own lake. Give me 30 days."</li>
+              <li><b>Buying the scull</b> — the object, the decision, the first awkward carry to the water.</li>
+              <li><b>The Day 1 benchmark</b> — raw, unedited, the clock, the terrible time. The whole series' baseline.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="emobox"><div class="el">The feeling we're planting</div><p>"He actually did something hard and let me watch him be bad at it."</p></div>
+            <div class="card" style="margin-top:20px;">
+              <div class="cn">Hero Moment</div>
+              <h4>The first time on the clock</h4>
+              <p>One wide dawn shot of a small boat, a big lake, and a man who has no idea what he's doing yet. That contrast is the entire pitch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CH 1 -->
+      <div class="chappanel" data-ch="1">
+        <div class="chapgrid">
+          <div>
+            <span class="chapbeat">Beat · Ego Death</span>
+            <div class="big os">The Humbling</div>
+            <p>The absolute basics, and everything is unnatural. A coach enters. The first capsize. Blisters. The successful, competent guy is suddenly the worst person on the water — and he lets us see it. This is where the audience decides they're in.</p>
+            <ul class="chaplist">
+              <li><b>"What nobody tells you about starting over"</b> — the honest first-week video journal.</li>
+              <li><b>The coach arrives</b> — a foil, a teacher, a second voice on camera.</li>
+              <li><b>The first fall</b> — the moment that makes him human and the series watchable.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="emobox"><div class="el">The feeling we're planting</div><p>"If someone this accomplished is willing to look this foolish, I trust him more, not less."</p></div>
+            <div class="card" style="margin-top:20px;">
+              <div class="cn">Hero Moment</div>
+              <h4>In the water, laughing</h4>
+              <p>He catches a crab, goes in, comes up laughing. No ego. That clip is the emotional anchor of the whole series.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CH 2 -->
+      <div class="chappanel" data-ch="2">
+        <div class="chapgrid">
+          <div>
+            <span class="chapbeat">Beat · The Boring Work That Builds Mastery</span>
+            <div class="big os">The Grind</div>
+            <p>The unglamorous middle. Drills. 5am alarms. Reps that produce no visible progress on some days. This is where the business parallel lands hardest — and where most creators quit. We lean <em>into</em> the monotony instead of hiding it.</p>
+            <ul class="chaplist">
+              <li><b>The 5am routine</b> — the alarm, the dark drive, the cold, the empty dock.</li>
+              <li><b>Technique breakdown</b> — the catch, the drive, the recovery, in the coach's words.</li>
+              <li><b>A mid-series time check</b> — the first proof the reps are quietly working.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="emobox"><div class="el">The feeling we're planting</div><p>"The work that doesn't look like anything is the work that changes everything."</p></div>
+            <div class="card" style="margin-top:20px;">
+              <div class="cn">Hero Moment</div>
+              <h4>The empty dock at dawn</h4>
+              <p>Nobody there, nobody watching, doing it anyway. This is the single most on-brand frame in the series for the "operator" story.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CH 3 -->
+      <div class="chappanel" data-ch="3">
+        <div class="chapgrid">
+          <div>
+            <span class="chapbeat">Beat · The Compounding</span>
+            <div class="big os">The Turn</div>
+            <p>It clicks. The stroke connects, the boat runs flat, and for the first time it looks like rowing. Confidence returns — but now it's <em>earned</em> confidence. Small daily reps suddenly show up as real, visible change.</p>
+            <ul class="chaplist">
+              <li><b>The breakthrough session</b> — the first genuinely good row, caught on camera.</li>
+              <li><b>A big time drop</b> — the scoreboard makes the progress undeniable.</li>
+              <li><b>"This is the moment it clicked"</b> — the reflection that names the turn.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="emobox"><div class="el">The feeling we're planting</div><p>"I watched this happen from the start — I'm invested in whether he makes it now."</p></div>
+            <div class="card" style="margin-top:20px;">
+              <div class="cn">Hero Moment</div>
+              <h4>The boat finally runs</h4>
+              <p>A long, clean, quiet stroke at golden hour. After three weeks of struggle footage, this lands like a payoff — and sets up the finale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CH 4 -->
+      <div class="chappanel" data-ch="4">
+        <div class="chapgrid">
+          <div>
+            <span class="chapbeat">Beat · Earned Mastery + The Meaning</span>
+            <div class="big os">The Crossing</div>
+            <p>The Day 30 time trial at dawn. The full crossing, the new time, and the two numbers side by side. Then the reflection — which is never really about rowing. It's about what 30 focused days does to <em>anything</em>, and it tees up Series 02.</p>
+            <ul class="chaplist">
+              <li><b>The Finale Reel</b> — cinematic, the complete crossing, Day 1 and Day 30 cut together.</li>
+              <li><b>The reflection</b> — "It was never about the rowing." The lesson that makes it shareable beyond car people.</li>
+              <li><b>The tease</b> — "So… what should I take on next?" Audience picks Series 02.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="emobox"><div class="el">The feeling we're planting</div><p>"If he can go from that to this in 30 days, what could I do in 30 days?"</p></div>
+            <div class="card" style="margin-top:20px;">
+              <div class="cn">Hero Moment</div>
+              <h4>Two times, one frame</h4>
+              <p><span class="mono gold">41:06 → 19:48.</span> The full-circle image the entire series was built to earn. This is the frame that gets shared.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · CONTENT SYSTEM ============ -->
+<section class="band" id="content">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">05 — The Content System</span>
+      <h2>Six Building<br>Blocks.</h2>
+      <p class="dek">Every post in the series is one of these six formats. Simple on purpose — the team always knows what they're cutting, and Matt always knows what he's capturing.</p>
+    </div>
+
+    <div class="reveal d1">
+      <div class="fmt">
+        <div class="fno">01</div>
+        <div class="fbody"><h3>The Hero Reel</h3><p>The cinematic centerpiece — one per chapter (~5 total). Dawn, drone, the crossing, the emotion. Polished, scored, shareable. This is the anchor everything else supports.</p></div>
+        <div class="ftag">1 / chapter · Reel</div>
+      </div>
+      <div class="fmt">
+        <div class="fno">02</div>
+        <div class="fbody"><h3>The Video Journal</h3><p>Raw phone selfie, 30–60s, filmed the second he's off the water — still sweating. "Day 9. Hands are wrecked. Here's what I figured out." The authenticity engine that makes the polish believable.</p></div>
+        <div class="ftag">2–3 / week · Reel</div>
+      </div>
+      <div class="fmt">
+        <div class="fno">03</div>
+        <div class="fbody"><h3>The Crossing Log</h3><p>The signature gold-on-black data card. Every post carries it as an end-card or carousel. The recurring scoreboard that makes the transformation legible at a glance — and the series instantly recognizable.</p></div>
+        <div class="ftag">Every post · Graphic</div>
+      </div>
+      <div class="fmt">
+        <div class="fno">04</div>
+        <div class="fbody"><h3>The Lesson</h3><p>Once a week, the day's rowing ties to a business or life truth — told through sweat, not slides. Where the "operator" authority lives without a single guru cliché. The bridge back to the core brand.</p></div>
+        <div class="ftag">1 / week · Reel</div>
+      </div>
+      <div class="fmt">
+        <div class="fno">05</div>
+        <div class="fbody"><h3>Stories</h3><p>Not daily — 3–4 a week. BTS, polls ("guess today's time"), the 5am routine, the cold, the texture. The warm channel where community forms and relationships (and deals) actually start.</p></div>
+        <div class="ftag">3–4 / week · Story</div>
+      </div>
+      <div class="fmt">
+        <div class="fno">06</div>
+        <div class="fbody"><h3>The Breakdown Carousel</h3><p>Occasional saver content — the technique, the gear, the numbers, the route. Built for saves and shares, and for the serious viewer who wants the detail behind the highlight.</p></div>
+        <div class="ftag">Occasional · Feed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- ============ 06 · POSTING SCHEDULE (interactive weeks) ============ -->
+<section class="band alt" id="schedule">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">06 — The Posting Schedule</span>
+      <h2>Three Posts A Week.<br>Never Daily.</h2>
+      <p class="dek">A repeatable weekly rhythm — a hero, a raw one, and a data beat — with Stories underneath. Enough to build momentum, light enough to sustain for a month. Click each week.</p>
+    </div>
+
+    <div class="wtabs reveal d1" id="wtabs">
+      <button class="wtab active" data-w="0">Launch</button>
+      <button class="wtab" data-w="1">Week 1</button>
+      <button class="wtab" data-w="2">Week 2</button>
+      <button class="wtab" data-w="3">Week 3</button>
+      <button class="wtab" data-w="4">Week 4 · Finale</button>
+    </div>
+
+    <div class="reveal d2" id="weekPanels"></div>
+
+    <div class="wlegend reveal d3">
+      <span><i class="pt-hero" style="background:var(--gold)"></i> Hero Reel</span>
+      <span><i class="pt-reel"></i> Reel</span>
+      <span><i class="pt-feed"></i> Feed / Carousel</span>
+      <span><i class="pt-story"></i> Stories</span>
+    </div>
+
+    <div class="reveal d3" style="margin-top:34px;background:#08090a;border:1px solid var(--line);border-radius:14px;padding:26px 28px;">
+      <span class="eyebrow">The rule of the cadence</span>
+      <p style="margin-top:14px;max-width:760px;color:var(--cream2);font-size:1.05rem;">
+        <strong>Monday hero, Wednesday raw, Friday data</strong> — repeat for four weeks. The audience learns the rhythm and starts
+        showing up for it. Launch week adds the manifesto; finale week adds the payoff. Everything else stays identical so the
+        team can run it on autopilot.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · CAPTURE KIT ============ -->
+<section class="band" id="capture">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">07 — The Capture Kit</span>
+      <h2>What Matt<br>Films.</h2>
+      <p class="dek">The series lives or dies here. If Matt captures these four things every session, the team can build the entire week — no reshoots, no chasing, no gaps. This is the bulletproof part.</p>
+    </div>
+
+    <div class="capgrid reveal d1">
+      <div class="capcard">
+        <div class="cnum">1</div>
+        <div>
+          <h3>The Launch &amp; Cross</h3>
+          <p>One wide/drone shot + one on-boat action-cam of every crossing — <strong>the same framing each time</strong> so Day 1 and Day 30 cut together perfectly.</p>
+          <span class="spec">Drone + bow GoPro · same angle</span>
+        </div>
+      </div>
+      <div class="capcard">
+        <div class="cnum">2</div>
+        <div>
+          <h3>The Time</h3>
+          <p>Film the watch at start and finish, and say the time out loud. This is the fuel for the Crossing Log and the entire Day 1 vs Day 30 payoff.</p>
+          <span class="spec">Watch close-up + spoken time</span>
+        </div>
+      </div>
+      <div class="capcard">
+        <div class="cnum">3</div>
+        <div>
+          <h3>The Journal</h3>
+          <p>A 30–60s selfie the moment he's off the water, still sweating — what happened, what he learned, how it felt (1–10). Unscripted. This is the soul.</p>
+          <span class="spec">Phone selfie · unscripted · every session</span>
+        </div>
+      </div>
+      <div class="capcard">
+        <div class="cnum">4</div>
+        <div>
+          <h3>The Texture</h3>
+          <p>Three or four B-roll grabs: hands on the oar, water off the blade, the sunrise, the boat on the dock. The connective tissue that makes every edit feel cinematic.</p>
+          <span class="spec">3–4 slow B-roll clips</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rulebox reveal d2">
+      <div class="rw-n">3<span style="font-size:.5em;">min</span></div>
+      <div class="rw-t">
+        <h3>The Three-Minute Rule</h3>
+        <p>Beyond rowing time, those four captures cost Matt about three minutes a session. That's the entire ask on shoot days. <strong>Consistency of capture beats production value every time</strong> — a rough clip of a real moment we can always fix; a moment we never filmed is gone.</p>
+      </div>
+    </div>
+
+    <div class="reveal d3" style="margin-top:34px;">
+      <span class="eyebrow">Plus — the milestone captures (don't miss these)</span>
+      <div class="gearline" style="margin-top:16px;">
+        <span class="g">Buying the scull</span>
+        <span class="g">First time on the water</span>
+        <span class="g">Meeting the coach</span>
+        <span class="g">The first fall</span>
+        <span class="g">The breakthrough row</span>
+        <span class="g">The Day 30 crossing</span>
+      </div>
+      <span class="eyebrow" style="margin-top:30px;">The kit — keep it simple</span>
+      <div class="gearline" style="margin-top:16px;">
+        <span class="g"><b>Phone</b> — journals + texture</span>
+        <span class="g"><b>Action cam</b> — bow of the boat</span>
+        <span class="g"><b>Drone</b> — the hero crossings</span>
+        <span class="g"><b>GPS watch</b> — time, distance, rate</span>
+        <span class="g"><b>Team</b> — handles every edit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair">
+
+<!-- ============ 08 · LOOK, SOUND & VOICE ============ -->
+<section class="band alt" id="look">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">08 — Look, Sound &amp; Voice</span>
+      <h2>Patient.<br>Cold. Golden.</h2>
+      <p class="dek">The opposite of fast car-reveal energy — and that contrast is the point. This series is slow, lonely and cinematic, lit by the one thing that's already the brand's color: dawn.</p>
+    </div>
+
+    <div class="lookgrid">
+      <div class="card reveal d1">
+        <h4>The Grade</h4>
+        <p class="muted">Cold blue morning shadows lifted with warm gold highlights. Glassy water, breath in cold air. The palette of dawn <em>is</em> the August palette — ink, charcoal and gold — so the series looks like the brand without trying.</p>
+        <div class="swatchrow">
+          <div class="swatch" style="background:#0c0c0d;"><span class="sn mono muted2">INK</span></div>
+          <div class="swatch" style="background:#141413;"><span class="sn mono muted2">CHARCOAL</span></div>
+          <div class="swatch" style="background:#efa201;"><span class="sn mono" style="color:#0c0c0d">GOLD</span></div>
+          <div class="swatch" style="background:#fdf4e0;"><span class="sn mono" style="color:#0c0c0d">CREAM</span></div>
+        </div>
+      </div>
+      <div class="card reveal d2">
+        <h4>Motion &amp; Sound</h4>
+        <p class="muted"><strong>Slow.</strong> Long lingering drone pulls, the rhythm of the stroke, silence that breathes. Natural sound first — oars, water, breath — then a slow-building score under the voiceover journal. Let real moments run long. The start-up, the reaction, the effort.</p>
+        <div class="dodont">
+          <div class="do"><ul>
+            <li>Lead with the water or the face</li>
+            <li>Same framing for every crossing</li>
+            <li>Let silence and effort breathe</li>
+            <li>Gold accent stays surgical</li>
+          </ul></div>
+          <div class="dont"><ul>
+            <li>No hype edit, no fast cuts</li>
+            <li>No guru voiceover clichés</li>
+            <li>No flexing — humility is the point</li>
+            <li>Never fake the struggle</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d3" style="margin-top:28px;">
+      <span class="eyebrow">The voice — how the captions sound</span>
+      <div class="grid g3" style="margin-top:18px;">
+        <div class="captionex">
+          <div class="cx-lab">Launch</div>
+          <p>"I've spent 30 years getting good at one thing. Today I'm terrible at something new — on purpose. 30 days, one lake. Here's my Day 1 time."</p>
+          <p class="cx-cta">→ Save this and watch what 30 days does.</p>
+        </div>
+        <div class="captionex">
+          <div class="cx-lab">The Grind</div>
+          <p>"Day 11. No breakthrough today. Just reps. This is the part nobody posts."</p>
+          <p class="cx-cta">→ The work that doesn't look like anything is the work that changes everything.</p>
+        </div>
+        <div class="captionex">
+          <div class="cx-lab">Finale</div>
+          <p>"Day 1: 41:06. Day 30: 19:48. Same lake. Same guy. 30 days apart."</p>
+          <p class="cx-cta">→ It was never about the rowing.</p>
+        </div>
+      </div>
+      <p class="disc">Reflective, honest, understated — never braggy. Short. Let the number and the image do the work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · THE PAYOFF ============ -->
+<section class="band" id="payoff">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="secno">09 — Why It Wins</span>
+      <h2>What This Series<br>Actually Does.</h2>
+      <p class="dek">Every brand goal from the core strategy — reach, authority, distinct territory, monetizable audience — this one series moves at once.</p>
+    </div>
+
+    <div class="payoff reveal d1">
+      <div class="card pstat"><div class="pk">Goal · Reach</div><div class="pv">Serialized + human</div><p>A binge arc plus real vulnerability drives shares and "did he make it" retention — the two things the algorithm rewards most.</p></div>
+      <div class="card pstat"><div class="pk">Goal · Authority</div><div class="pv">Shown, not claimed</div><p>30 days of discipline on cold water earns the "operator" positioning no talking-head lecture ever could.</p></div>
+      <div class="card pstat"><div class="pk">Goal · Territory</div><div class="pv">Unmistakably his</div><p>Finally gives <em>@mattaugust</em> a lane that has nothing to do with the dealership feed — the man, not the machine.</p></div>
+      <div class="card pstat"><div class="pk">Goal · Leverage</div><div class="pv">A warm cross-promo</div><p><em>@augustmotorcars</em> teases the arc; the 217K audience follows the man to the personal account to see how it ends.</p></div>
+    </div>
+
+    <div class="franchise-note reveal d2">
+      <div class="eyebrow center fn-eye">The bigger play</div>
+      <h3>The Crossing is <span class="gold">Series 01</span> —<br>not a one-off.</h3>
+      <p>Nail the format and it becomes a repeatable franchise: <em>August takes on something hard, from zero, in 30 days.</em> The template — buy in, benchmark, grind, transform, reflect — runs forever. This is how a personal brand becomes a show people subscribe to.</p>
+      <div class="seasonrow">
+        <span class="season on">S01 · The Crossing — Rowing</span>
+        <span class="season">S02 · ?</span>
+        <span class="season">S03 · ?</span>
+        <span class="season">S04 · ?</span>
+      </div>
+      <p style="margin-top:20px;font-size:.9rem;" class="muted2">The audience picks Season 2 in the finale — engagement that also hands us our next content plan for free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · THE ASK ============ -->
+<section class="band ask" id="ask">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;">
+      <span class="eyebrow center">10 — The Ask</span>
+      <h2 style="margin-top:18px;">Three Things<br>To Turn It On.</h2>
+      <p class="dek" style="margin:20px auto 0;">The concept is built and the engine is designed. Getting Series 01 rolling takes three green lights from Matt.</p>
+    </div>
+
+    <div class="asklist reveal d1">
+      <div class="askcard">
+        <div class="an">01</div>
+        <h3>Buy the boat, book the coach</h3>
+        <p>The scull and a handful of coaching sessions are the only real spend. Buying it on camera is Chapter 00's opening scene — the purchase is content.</p>
+      </div>
+      <div class="askcard">
+        <div class="an">02</div>
+        <h3>Commit the mornings</h3>
+        <p>A few dawn sessions a week for one month, plus the 3-minute capture routine each time. That's the entire time ask — he's training anyway, we just film it.</p>
+      </div>
+      <div class="askcard">
+        <div class="an">03</div>
+        <h3>Green-light the cross-promo</h3>
+        <p>Let <em>@augustmotorcars</em> tease The Crossing to its 217K. The single biggest lever for turning a personal-brand series into real reach.</p>
+      </div>
+    </div>
+
+    <div class="closer reveal d2">
+      <p class="big-close">The cars made the business famous.<br><span class="gold">Thirty days on the water</span> makes the man real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <span class="mono">Matt August · The Crossing · Series 01 Creative Direction</span>
+    <span class="mono gold">Ambition Meets Empathy</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- ripples in hero ---- */
+  var rip = document.getElementById('ripples');
+  if(rip){
+    for(var i=0;i<7;i++){
+      var s=document.createElement('span');
+      var top=20+i*11;
+      s.style.top=top+'%';
+      s.style.animationDuration=(5+i*1.3)+'s';
+      s.style.animationDelay=(i*0.6)+'s';
+      s.style.opacity=(0.7-i*0.07);
+      rip.appendChild(s);
+    }
+  }
+
+  /* ---- scroll progress + nav bg ---- */
+  var nav=document.getElementById('nav'), bar=document.getElementById('scrollbar');
+  function onScroll(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(sc/max*100)+'%';
+    if(sc>40)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---- mobile nav ---- */
+  var burger=document.getElementById('burger'), links=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){links.classList.toggle('open');});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open');});
+
+  /* ---- reveal on scroll ---- */
+  var revs=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(r){ro.observe(r);});
+  }else{revs.forEach(function(r){r.classList.add('in');});}
+
+  /* ---- scroll-spy nav ---- */
+  var secIds=['premise','hook','arc','content','schedule','capture','ask'];
+  var navA=Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  function setActive(id){navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secIds.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el);});
+  }
+
+  /* ---- day slider ---- */
+  function fmt(sec){var m=Math.floor(sec/60),s=Math.round(sec%60);return m+':'+(s<10?'0':'')+s;}
+  // anchor points: day -> [timeSeconds, strokeRate, feel]
+  var anchors=[
+    {d:1,  t:2466, r:18, f:2},
+    {d:8,  t:2020, r:21, f:4},
+    {d:15, t:1632, r:24, f:5},
+    {d:23, t:1350, r:27, f:7},
+    {d:30, t:1188, r:30, f:9}
+  ];
+  var notes=[
+    {d:1,  n:"Day 1. He buys the scull, launches, and gets humbled by his own lake. The clock starts here."},
+    {d:5,  n:"Week 1 — The Humbling. The basics feel impossible. The coach arrives. The first fall makes him human."},
+    {d:11, n:"Week 2 — The Grind. 5am alarms, drills, no visible progress. The reps that nobody posts."},
+    {d:18, n:"Week 3 — The Turn. The stroke connects. The boat runs flat. Earned confidence returns."},
+    {d:26, n:"Approaching the finale. It finally looks like rowing — and the time is dropping fast."},
+    {d:30, n:"Day 30 — The Crossing. Same lake, same man, dawn. The payoff the whole series was built to earn."}
+  ];
+  function interp(day){
+    if(day<=anchors[0].d)return anchors[0];
+    if(day>=anchors[anchors.length-1].d)return anchors[anchors.length-1];
+    for(var i=0;i<anchors.length-1;i++){
+      var a=anchors[i],b=anchors[i+1];
+      if(day>=a.d&&day<=b.d){
+        var k=(day-a.d)/(b.d-a.d);
+        return {t:a.t+(b.t-a.t)*k, r:a.r+(b.r-a.r)*k, f:a.f+(b.f-a.f)*k};
+      }
+    }
+    return anchors[anchors.length-1];
+  }
+  function noteFor(day){var best=notes[0];for(var i=0;i<notes.length;i++){if(day>=notes[i].d)best=notes[i];}return best.n;}
+
+  var slider=document.getElementById('daySlider');
+  var day1=anchors[0].t;
+  function pad(n){return (n<10?'0':'')+n;}
+  function updateSlider(){
+    var day=parseInt(slider.value,10);
+    var v=interp(day);
+    var timeStr=fmt(v.t), rate=Math.round(v.r), feel=Math.round(v.f);
+    var delta=day1-v.t;
+    var deltaStr = delta>0 ? '−'+fmt(delta) : '—';
+    document.getElementById('dayNum').textContent=pad(day);
+    document.getElementById('feelPill').textContent='Feel '+feel+'/10';
+    document.getElementById('mTime').textContent=timeStr;
+    document.getElementById('mRate').innerHTML=rate+'<span style="font-size:.7rem;color:var(--gray2)"> s/m</span>';
+    document.getElementById('mDelta').textContent=deltaStr;
+    // progress = improvement ratio toward day-30 target
+    var ratio=(day1-v.t)/(day1-anchors[anchors.length-1].t);
+    ratio=Math.max(0,Math.min(1,ratio));
+    document.getElementById('trackFill').style.width=(ratio*100)+'%';
+    document.getElementById('boat').style.left=(ratio*100)+'%';
+    document.getElementById('slNote').textContent=noteFor(day);
+    // log card
+    document.getElementById('logDay').textContent='Day '+pad(day)+' / 30';
+    document.getElementById('logTime').innerHTML=timeStr+' <span class="delta" id="logDelta">'+(delta>0?'▼ '+fmt(delta)+' vs D1':'')+'</span>';
+    document.getElementById('logRate').textContent=rate+' s/m';
+    document.getElementById('logFeel').textContent=feel+' / 10';
+  }
+  slider.addEventListener('input',updateSlider);
+  updateSlider();
+
+  /* ---- chapter tabs ---- */
+  var chapTabs=document.querySelectorAll('.chaptab');
+  var chapPanels=document.querySelectorAll('.chappanel');
+  chapTabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var ch=t.getAttribute('data-ch');
+      chapTabs.forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      chapPanels.forEach(function(p){p.classList.toggle('show',p.getAttribute('data-ch')===ch);});
+    });
+  });
+
+  /* ---- weekly schedule (rendered) ---- */
+  var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var weeks=[
+    {theme:'Launch · The Line In The Water', sub:'Stake the claim, buy the boat, post the humbling Day 1 time.',
+     cells:[
+      {t:'hero',n:'Manifesto Reel',lab:'Hero'},
+      {t:'story',n:'Buying the scull',lab:'Story'},
+      {t:'hero',n:'Day 1 Benchmark',lab:'Hero'},
+      {t:'rest',n:'—',lab:''},
+      {t:'reel',n:'Video Journal',lab:'Reel'},
+      {t:'story',n:'Dock polls',lab:'Story'},
+      {t:'feed',n:'Crossing Log · Day 1',lab:'Feed'}
+     ]},
+    {theme:'Week 1 · The Humbling', sub:'The basics, the coach, the first fall.',
+     cells:[
+      {t:'reel',n:'Hero Reel · Humbling',lab:'Reel'},
+      {t:'story',n:'5am BTS',lab:'Story'},
+      {t:'reel',n:'"Starting over" Journal',lab:'Reel'},
+      {t:'rest',n:'—',lab:''},
+      {t:'feed',n:'Crossing Log update',lab:'Feed'},
+      {t:'story',n:'Guess-the-time poll',lab:'Story'},
+      {t:'rest',n:'—',lab:''}
+     ]},
+    {theme:'Week 2 · The Grind', sub:'Drills, reps, the boring work that builds mastery.',
+     cells:[
+      {t:'reel',n:'Hero Reel · The Grind',lab:'Reel'},
+      {t:'story',n:'Empty dock at dawn',lab:'Story'},
+      {t:'reel',n:'The Lesson',lab:'Reel'},
+      {t:'rest',n:'—',lab:''},
+      {t:'feed',n:'Mid-series time check',lab:'Feed'},
+      {t:'story',n:'Technique BTS',lab:'Story'},
+      {t:'rest',n:'—',lab:''}
+     ]},
+    {theme:'Week 3 · The Turn', sub:'It clicks. Confidence — earned this time.',
+     cells:[
+      {t:'reel',n:'Hero Reel · The Turn',lab:'Reel'},
+      {t:'story',n:'Breakthrough BTS',lab:'Story'},
+      {t:'reel',n:'"It clicked" Journal',lab:'Reel'},
+      {t:'rest',n:'—',lab:''},
+      {t:'feed',n:'Big time-drop card',lab:'Feed'},
+      {t:'story',n:'Countdown to Day 30',lab:'Story'},
+      {t:'rest',n:'—',lab:''}
+     ]},
+    {theme:'Week 4 · The Crossing (Finale)', sub:'The Day 30 trial, the reflection, the Series 02 tease.',
+     cells:[
+      {t:'story',n:'Finale morning BTS',lab:'Story'},
+      {t:'rest',n:'—',lab:''},
+      {t:'hero',n:'The Crossing · Finale Reel',lab:'Hero'},
+      {t:'story',n:'Reaction / raw',lab:'Story'},
+      {t:'reel',n:'"It was never about rowing"',lab:'Reel'},
+      {t:'story',n:'Pick Series 02 poll',lab:'Story'},
+      {t:'feed',n:'41:06 → 19:48 card',lab:'Feed'}
+     ]}
+  ];
+  var wp=document.getElementById('weekPanels');
+  weeks.forEach(function(w,wi){
+    var panel=document.createElement('div');
+    panel.className='wpanel'+(wi===0?' show':'');
+    panel.setAttribute('data-w',wi);
+    var head='<div class="wtheme"><h3>'+w.theme+'</h3><span class="wt-sub">'+w.sub+'</span></div>';
+    var cal='<div class="wcal">';
+    w.cells.forEach(function(c,ci){
+      var rest=c.t==='rest';
+      cal+='<div class="wday'+(rest?' rest':'')+'"><span class="dn">'+days[ci]+'</span><div class="post">'+
+        (c.lab?'<span class="ptype pt-'+c.t+'">'+c.lab+'</span><br>':'')+
+        '<span class="pname">'+c.n+'</span></div></div>';
+    });
+    cal+='</div>';
+    panel.innerHTML=head+cal;
+    wp.appendChild(panel);
+  });
+  var wtabs=document.querySelectorAll('.wtab');
+  var wpanels=function(){return document.querySelectorAll('.wpanel');};
+  wtabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var w=t.getAttribute('data-w');
+      wtabs.forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      wpanels().forEach(function(p){p.classList.toggle('show',p.getAttribute('data-w')===w);});
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Matt August — Personal Brand Creative Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#0c0c0d;          /* near-black */
+  --char:#1a1a19;         /* charcoal */
+  --char2:#232321;        /* raised charcoal */
+  --cream:#fdf4e0;        /* warm cream */
+  --cream2:#f7eedb;
+  --paper:#faf7f0;
+  --white:#ffffff;
+  --gold:#efa201;         /* primary accent */
+  --gold2:#ffbf36;        /* highlight */
+  --goldd:#c98306;        /* deep gold */
+  --gray:#b9b9b7;
+  --gray2:#858481;
+  --line:#2e2e2b;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{
+  font-family:'DM Sans',-apple-system,sans-serif;
+  color:var(--char);
+  background:var(--char);
+  counter-reset:pg 0;
+  font-size:10.5pt;
+  line-height:1.5;
+}
+
+@page{ size:Letter; margin:0; }
+
+.page{
+  position:relative;
+  width:8.5in;
+  height:11in;
+  overflow:hidden;
+  page-break-after:always;
+  background:var(--paper);
+  counter-increment:pg;
+}
+.page:last-child{ page-break-after:auto; }
+.pad{ position:absolute; inset:0; padding:0.78in 0.8in 0.72in; }
+
+/* themes */
+.dark{ background:var(--char); color:var(--cream); }
+.black{ background:var(--ink); color:var(--cream); }
+.cream{ background:var(--paper); color:var(--char); }
+
+/* typography */
+.os{ font-family:'Oswald',sans-serif; }
+.mono{ font-family:'Fira Code',monospace; }
+
+.eyebrow{
+  font-family:'Fira Code',monospace;
+  font-size:8pt;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--goldd);
+  display:flex; align-items:center; gap:.6em;
+  margin-bottom:.9rem;
+}
+.dark .eyebrow,.black .eyebrow{ color:var(--gold); }
+.eyebrow::before{
+  content:""; width:26px; height:2px; background:currentColor; display:inline-block;
+}
+
+h1.display{
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.005em;
+  line-height:.96;
+  font-size:54pt;
+}
+h2.title{
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:1.0;
+  font-size:30pt;
+  margin-bottom:.5rem;
+}
+h3.sub{
+  font-family:'Oswald',sans-serif;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  font-size:13.5pt;
+  margin-bottom:.35rem;
+}
+h4.kick{
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-size:10.5pt;
+  color:var(--goldd);
+  margin-bottom:.25rem;
+}
+.dark h4.kick,.black h4.kick{ color:var(--gold2); }
+
+p{ margin-bottom:.62rem; }
+.lead{ font-size:13pt; line-height:1.52; font-weight:400; }
+.small{ font-size:8.6pt; line-height:1.45; }
+.tiny{ font-size:7.6pt; line-height:1.4; }
+.muted{ color:var(--gray2); }
+.dark .muted,.black .muted{ color:var(--gray); }
+strong,b{ font-weight:600; }
+em{ font-style:italic; color:var(--goldd); }
+.dark em,.black em{ color:var(--gold2); }
+.gold{ color:var(--goldd); }
+.dark .gold,.black .gold{ color:var(--gold); }
+
+.rule{ height:2px; background:var(--gold); width:100%; margin:.7rem 0; opacity:.9; }
+.hair{ height:1px; background:rgba(0,0,0,.12); width:100%; margin:.6rem 0; }
+.dark .hair,.black .hair{ background:rgba(255,255,255,.13); }
+
+/* footer */
+.foot{
+  position:absolute; left:0.8in; right:0.8in; bottom:0.42in;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Fira Code',monospace; font-size:7pt; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--gray2);
+}
+.dark .foot,.black .foot{ color:var(--gray); }
+.foot .num::after{ content:counter(pg,decimal-leading-zero); color:var(--goldd); }
+.dark .foot .num::after,.black .foot .num::after{ color:var(--gold); }
+
+/* layout helpers */
+.row{ display:flex; gap:18px; }
+.col{ flex:1; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:13px; }
+.grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:11px; }
+.mt0{margin-top:0}.mt1{margin-top:.6rem}.mt2{margin-top:1.1rem}.mt3{margin-top:1.7rem}
+.mb0{margin-bottom:0}
+
+/* cards & components */
+.card{
+  border:1px solid rgba(0,0,0,.13);
+  border-radius:9px;
+  padding:15px 16px;
+  background:var(--white);
+}
+.dark .card{ background:var(--char2); border-color:var(--line); }
+.card.gold-top{ border-top:3px solid var(--gold); }
+.panel{ background:var(--cream); border-radius:9px; padding:16px 18px; }
+.panel-ink{ background:var(--ink); color:var(--cream); border-radius:9px; padding:16px 18px; }
+
+.tag{
+  display:inline-block; font-family:'Fira Code',monospace; font-size:7pt;
+  letter-spacing:.12em; text-transform:uppercase; padding:3px 8px;
+  border:1px solid var(--gold); color:var(--goldd); border-radius:30px; margin:0 4px 4px 0;
+}
+.dark .tag{ color:var(--gold); }
+.chip{
+  display:inline-block; font-family:'Fira Code',monospace; font-size:7pt;
+  letter-spacing:.1em; text-transform:uppercase; padding:3px 9px;
+  background:var(--ink); color:var(--gold2); border-radius:4px; margin:0 4px 5px 0;
+}
+
+.stat .n{ font-family:'Oswald',sans-serif; font-weight:600; font-size:30pt; line-height:1; color:var(--goldd); }
+.dark .stat .n,.black .stat .n{ color:var(--gold); }
+.stat .l{ font-family:'Fira Code',monospace; font-size:7pt; letter-spacing:.13em; text-transform:uppercase; color:var(--gray2); margin-top:5px; }
+.dark .stat .l{ color:var(--gray); }
+
+.steal{
+  border-left:3px solid var(--gold);
+  background:rgba(239,162,1,.08);
+  padding:9px 13px; border-radius:0 7px 7px 0;
+}
+.steal .lab{ font-family:'Fira Code',monospace; font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:var(--goldd); display:block; margin-bottom:2px; }
+
+ul.clean{ list-style:none; }
+ul.clean li{ position:relative; padding-left:16px; margin-bottom:.34rem; }
+ul.clean li::before{ content:""; position:absolute; left:0; top:.5em; width:5px; height:5px; background:var(--gold); border-radius:50%; }
+ol.steps{ list-style:none; counter-reset:s; }
+ol.steps li{ position:relative; padding-left:30px; margin-bottom:.5rem; counter-increment:s; }
+ol.steps li::before{ content:counter(s); position:absolute; left:0; top:-1px; font-family:'Oswald',sans-serif; font-weight:600; font-size:11pt; color:var(--goldd); }
+
+/* tables */
+table{ width:100%; border-collapse:collapse; font-size:8.7pt; }
+th{ font-family:'Fira Code',monospace; font-size:6.8pt; letter-spacing:.12em; text-transform:uppercase; text-align:left; color:var(--gray2); padding:6px 8px; border-bottom:2px solid var(--gold); }
+td{ padding:7px 8px; border-bottom:1px solid rgba(0,0,0,.09); vertical-align:top; }
+.dark td{ border-color:rgba(255,255,255,.1); }
+tr:last-child td{ border-bottom:none; }
+td .h{ font-weight:600; }
+
+/* cover */
+.cover-wrap{ position:absolute; inset:0; padding:0.9in 0.85in; display:flex; flex-direction:column; }
+.cover-mark{ font-family:'Fira Code',monospace; font-size:8pt; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+.cover-rule{ height:3px; width:64px; background:var(--gold); margin:0 0 0 0; }
+
+.toc-line{ display:flex; align-items:baseline; gap:10px; padding:7px 0; border-bottom:1px solid rgba(0,0,0,.1); }
+.dark .toc-line{ border-color:rgba(255,255,255,.1); }
+.toc-line .tn{ font-family:'Fira Code',monospace; font-size:8.5pt; color:var(--goldd); width:34px; }
+.dark .toc-line .tn{ color:var(--gold); }
+.toc-line .tt{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.04em; font-size:12pt; flex:1; }
+.toc-line .tp{ font-family:'Fira Code',monospace; font-size:8pt; color:var(--gray2); }
+.toc-line .tdesc{ font-size:8pt; color:var(--gray2); width:2.4in; }
+
+.pillarbox{ border:1px solid rgba(0,0,0,.13); border-radius:9px; padding:13px 14px; background:var(--white); border-top:3px solid var(--gold); }
+.dark .pillarbox{ background:var(--char2); border-color:var(--line); border-top-color:var(--gold); }
+.pillarbox .pn{ font-family:'Fira Code',monospace; font-size:7pt; letter-spacing:.14em; color:var(--gray2); }
+.pillarbox h4{ font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.03em; font-size:13pt; margin:2px 0 4px; }
+
+.franchise{ border:1px solid rgba(0,0,0,.13); border-radius:9px; padding:13px 15px; background:var(--white); }
+.dark .franchise{ background:var(--char2); border-color:var(--line); }
+.franchise .ft{ display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; }
+.franchise .fname{ font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.03em; font-size:13pt; }
+
+.big-quote{ font-family:'Oswald',sans-serif; font-weight:300; text-transform:uppercase; line-height:1.05; letter-spacing:.01em; font-size:25pt; }
+
+.kpi-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(0,0,0,.1); }
+.dark .kpi-row{ border-color:rgba(255,255,255,.1); }
+
+.cal{ width:100%; border-collapse:collapse; font-size:6.7pt; }
+.cal th{ border:none; text-align:center; padding:4px 2px; font-size:6.2pt; }
+.cal td{ border:1px solid rgba(0,0,0,.12); padding:5px 5px; vertical-align:top; height:0.86in; }
+.cal .day{ font-family:'Fira Code',monospace; font-size:6pt; color:var(--gray2); display:block; margin-bottom:2px; }
+.cal .fmt{ font-weight:600; font-size:6.6pt; }
+.cal .typ{ display:inline-block; font-family:'Fira Code',monospace; font-size:5.4pt; letter-spacing:.06em; text-transform:uppercase; color:var(--goldd); }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page black">
+  <div class="cover-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <span class="cover-mark">August &nbsp;/&nbsp; Personal Brand</span>
+      <span class="cover-mark" style="color:var(--gray)">Confidential · 2026</span>
+    </div>
+
+    <div style="margin-top:auto;">
+      <div class="cover-rule"></div>
+      <div class="eyebrow" style="margin-top:18px;">Creative Direction Document</div>
+      <h1 class="display" style="font-size:72pt;">Matt<br>August</h1>
+      <p class="os" style="font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:14pt;color:var(--gold2);margin-top:14px;">
+        Building the Authority Brand
+      </p>
+      <p class="lead" style="max-width:5.1in;margin-top:16px;color:var(--cream);">
+        A strategic blueprint to convert a luxury-automotive empire into the most credible
+        personal brand in the exotic-car world — and a media platform that opens doors.
+      </p>
+    </div>
+
+    <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <p class="mono" style="font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:0;">Prepared by</p>
+        <p class="os" style="text-transform:uppercase;letter-spacing:.06em;font-size:11pt;color:var(--cream);margin:2px 0 0;">Creative Direction</p>
+      </div>
+      <p class="mono" style="font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0;">Ambition&nbsp;Meets&nbsp;Empathy</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">Contents</div>
+    <h2 class="title">What's<br>Inside</h2>
+    <p class="muted small" style="max-width:4.3in;margin-top:6px;">
+      A complete operating system for Matt's personal brand — positioning, the competitive
+      field, the content engine, and a 90-day plan to launch it on Instagram.
+    </p>
+    <div class="rule" style="margin-top:14px;"></div>
+
+    <div style="margin-top:6px;">
+      <div class="toc-line"><span class="tn">01</span><span class="tt">The Opportunity</span><span class="tdesc">Why now, and the gap to close</span><span class="tp">03</span></div>
+      <div class="toc-line"><span class="tn">02</span><span class="tt">Who Is Matt August</span><span class="tdesc">The man, the empire, the proof</span><span class="tp">04</span></div>
+      <div class="toc-line"><span class="tn">03</span><span class="tt">Brand Positioning</span><span class="tdesc">Hero angle, four pillars, voice</span><span class="tp">06</span></div>
+      <div class="toc-line"><span class="tn">04</span><span class="tt">The Audience</span><span class="tdesc">Who we're really talking to</span><span class="tp">09</span></div>
+      <div class="toc-line"><span class="tn">05</span><span class="tt">Competitive &amp; Inspiration Field</span><span class="tdesc">12 benchmarks &amp; what to steal</span><span class="tp">10</span></div>
+      <div class="toc-line"><span class="tn">06</span><span class="tt">The Content Strategy</span><span class="tdesc">Pillars, franchises &amp; the August Score</span><span class="tp">14</span></div>
+      <div class="toc-line"><span class="tn">07</span><span class="tt">The Production Engine</span><span class="tdesc">One shoot, twenty posts</span><span class="tp">19</span></div>
+      <div class="toc-line"><span class="tn">08</span><span class="tt">Aesthetic Direction</span><span class="tdesc">The look, grade &amp; grid</span><span class="tp">20</span></div>
+      <div class="toc-line"><span class="tn">09</span><span class="tt">90-Day Launch Roadmap</span><span class="tdesc">Foundation → Ignition → Authority</span><span class="tp">21</span></div>
+      <div class="toc-line"><span class="tn">10</span><span class="tt">Metrics That Matter</span><span class="tdesc">How we measure the win</span><span class="tp">22</span></div>
+      <div class="toc-line"><span class="tn">11</span><span class="tt">Appendix &amp; The Ask</span><span class="tdesc">Calendar, captions, next steps</span><span class="tp">23</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Matt August · Creative Direction</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 3. THE OPPORTUNITY ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">01 — The Opportunity</div>
+    <h2 class="title">A 217K Audience<br>Doesn't Know His Name<br><span style="color:var(--gold)">Yet.</span></h2>
+
+    <p class="lead" style="max-width:5.6in;margin-top:10px;color:var(--cream);">
+      Matt August has already built one of the most recognizable luxury-car brands in Canada.
+      The <em>business</em> is famous. The <em>founder</em> is the untapped asset.
+    </p>
+
+    <div class="grid3 mt2">
+      <div class="stat"><div class="n">~217K</div><div class="l">@augustmotorcars<br>the business brand</div></div>
+      <div class="stat"><div class="n">~24K</div><div class="l">@mattaugust<br>the personal brand</div></div>
+      <div class="stat"><div class="n">9×</div><div class="l">the gap we<br>convert into reach</div></div>
+    </div>
+
+    <div class="hair mt2"></div>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">The insight</h4>
+        <p class="small">
+          People don't fall in love with dealerships — they follow people. Every benchmark in
+          this document proves it: the audience attaches to a <strong>person</strong>, then transfers
+          that trust to the inventory, the deals, and the ventures behind them. Matt is currently a
+          recurring <em>guest star</em> on his own company's feed. The opportunity is to make him the
+          lead character — and route a warm, ready-made audience to him.
+        </p>
+      </div>
+      <div class="col">
+        <h4 class="kick">The timing</h4>
+        <p class="small">
+          He is launching the personal vehicle <strong>right now</strong> — augustbrand.com and the
+          <em>August After Dark</em> podcast both went live in 2026. The infrastructure exists; it
+          just needs a strategy and a content engine behind it. We are not starting cold. We are
+          pointing existing momentum at a single, ownable position.
+        </p>
+      </div>
+    </div>
+
+    <div class="panel-ink mt2">
+      <h4 class="kick" style="color:var(--gold2)">The one-line strategy</h4>
+      <p class="big-quote" style="color:var(--cream);margin-top:4px;">
+        Make Matt August the most <span class="gold">credible</span> voice<br>in the exotic-car world — then turn that<br>authority into media, partners &amp; audience.</p>
+    </div>
+  </div>
+  <div class="foot"><span>01 — The Opportunity</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 4. WHO IS MATT AUGUST ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">02 — Who Is Matt August</div>
+    <h2 class="title">Third Generation.<br>First of His Kind.</h2>
+
+    <p class="small mt1" style="max-width:5.6in;">
+      Born and raised in Kelowna, BC, Matt is a <strong>third-generation car dealer</strong> — the
+      family business began as Kelowna Motors, founded by his grandfather Archie August in
+      <strong>1945</strong>. In 2015 Matt launched the <strong>August Luxury Motorcars</strong> division,
+      moving the family name into exotics, classics and collector cars, and rebranded the group under
+      the August Automotive Group in 2018. Today his showroom holds close to <strong>100 supercars</strong>,
+      and his ambitions reach well beyond the lot.
+    </p>
+
+    <div class="grid4 mt2">
+      <div class="card" style="padding:11px 12px;"><div class="stat"><div class="n" style="font-size:23pt;">$90M+</div><div class="l">vehicles sold<br><span style="opacity:.7">(self-reported)</span></div></div></div>
+      <div class="card" style="padding:11px 12px;"><div class="stat"><div class="n" style="font-size:23pt;">800+</div><div class="l">cars sold<br>for clients</div></div></div>
+      <div class="card" style="padding:11px 12px;"><div class="stat"><div class="n" style="font-size:23pt;">$4.7M+</div><div class="l">raised for<br>charity</div></div></div>
+      <div class="card" style="padding:11px 12px;"><div class="stat"><div class="n" style="font-size:23pt;">1945</div><div class="l">family legacy<br>begins</div></div></div>
+    </div>
+
+    <div class="row mt2">
+      <div class="col" style="flex:1.15">
+        <h3 class="sub">The Empire Under "August"</h3>
+        <table>
+          <tr><th>Venture</th><th>What it is</th></tr>
+          <tr><td class="h">Luxury Motorcars</td><td>The core — pre-owned luxury, exotic &amp; classic cars; consignment, sourcing, global shipping</td></tr>
+          <tr><td class="h">August Customs</td><td>Wraps, PPF, ceramic, tint &amp; marine customization</td></tr>
+          <tr><td class="h">August Garage</td><td>Service, repair &amp; aftermarket modification</td></tr>
+          <tr><td class="h">Real Estate Group</td><td>Luxury Okanagan real estate division</td></tr>
+          <tr><td class="h">Area 27 Track Days</td><td>Experiential track-day driving</td></tr>
+          <tr><td class="h">August After Dark</td><td>His interview podcast (launched 2026)</td></tr>
+          <tr><td class="h">Family Foundation</td><td>The charity behind the Okanagan Dream Rally</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <div class="panel">
+          <h4 class="kick">The differentiator no competitor can copy</h4>
+          <p class="small mb0">
+            Most "car influencers" <em>rent</em> the cars they film. Most "business gurus" have no
+            physical product. Matt is one of the only people alive who pairs a <strong>real,
+            photogenic inventory of exotics</strong> with a <strong>genuine multi-business
+            operating record</strong> — and an <strong>$4.7M philanthropic story</strong> on top.
+            That combination is the entire brand.
+          </p>
+        </div>
+        <div class="steal" style="margin-top:12px;">
+          <span class="lab">Anchor truth</span>
+          <p class="small mb0">Credibility he can <em>prove</em> is the moat. We never manufacture flash — we document real authority.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>02 — Who Is Matt August</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 5. PERSONA / PROOF ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">02 — The Persona</div>
+    <h2 class="title">Old-School Values.<br>New-School Approach.</h2>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">What he actually stands for</h4>
+        <ul class="clean small">
+          <li><strong>Ambition meets empathy.</strong> His own tagline — the rare luxury figure who leads with giving, not flexing.</li>
+          <li><strong>Legacy.</strong> A multi-generational family story since 1945; father Brian, grandfather Archie.</li>
+          <li><strong>Philanthropy.</strong> Co-founded the August Family Foundation with his sister Michelle after a personal loss; founded the Okanagan Dream Rally (200–300 exotics, $1.7M raised in a single day).</li>
+          <li><strong>Experience over transaction.</strong> "Redefining experience" — invites people in "for coffee, just to talk shop."</li>
+          <li><strong>Adventure.</strong> Gumball 3000 across America in a McLaren 765LT; skydiving with the Forces SkyHawks; the Arctic with his dog Remington.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4 class="kick">The personality to put on camera</h4>
+        <p class="small">
+          Aspirational but <em>community-rooted</em>. The showman who is comfortable in the spotlight
+          but grounded in small-city, family identity. Curious — the whole premise of his podcast is
+          extracting how builders won and what it cost them. This is the texture that separates him
+          from the cold, flex-only luxury accounts.
+        </p>
+        <div class="card mt1" style="padding:12px 14px;">
+          <h4 class="kick" style="color:var(--gold2)">Tone in three words</h4>
+          <p class="os" style="text-transform:uppercase;letter-spacing:.05em;font-size:15pt;color:var(--cream);margin:0;">Confident · Warm · Curious</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hair mt2"></div>
+    <h4 class="kick mt1">One honest flag before we build</h4>
+    <p class="small muted" style="max-width:5.8in;">
+      Public sources show <strong>no</strong> confirmed faith/religion angle and an unverified age — so this
+      document deliberately avoids building messaging on either. If Matt wants a faith, family-life, or
+      origin-detail layer added, that's a quick confirmation and we'll weave it in. Everything here is
+      built only on what we can prove.
+    </p>
+  </div>
+  <div class="foot"><span>02 — The Persona</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 6. POSITIONING — HERO + PILLARS ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">03 — Brand Positioning</div>
+    <h2 class="title">One Hero Angle.<br>Four Pillars Beneath It.</h2>
+    <p class="small mt1" style="max-width:5.6in;">
+      A personal brand fails when it tries to be everything at once. Matt has four legitimate
+      stories to tell — so we <strong>lead with one</strong> and let the others deepen it. The hero
+      makes him known; the pillars make him <em>dimensional</em>.</p>
+
+    <div class="panel-ink mt2" style="display:flex;align-items:center;gap:20px;">
+      <div style="flex:0 0 auto;text-align:center;">
+        <div class="mono" style="font-size:7pt;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;">Hero</div>
+        <div class="os" style="font-weight:600;text-transform:uppercase;font-size:21pt;color:var(--gold2);line-height:1;margin-top:4px;">Luxury<br>Automotive<br>Authority</div>
+      </div>
+      <div style="border-left:1px solid rgba(255,255,255,.18);padding-left:20px;">
+        <p class="small mb0" style="color:var(--cream);">
+          <strong>"The most credible voice in the exotic-car world."</strong> Not a flipper, not a
+          hype account — the operator who actually knows the market, sees the cars before the public,
+          and tells you the truth about what to buy, hold and avoid. Everything else ladders up to this.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid4 mt2">
+      <div class="pillarbox"><div class="pn">PILLAR 01</div><h4>Authority</h4><p class="tiny mb0">The exotic-car expert. First looks, market takes, the <em>August Score</em>. Builds trust &amp; reach.</p></div>
+      <div class="pillarbox"><div class="pn">PILLAR 02</div><h4>The Operator</h4><p class="tiny mb0">The multi-business builder. Lessons, deals, behind-the-empire. Attracts partners &amp; press.</p></div>
+      <div class="pillarbox"><div class="pn">PILLAR 03</div><h4>The Life</h4><p class="tiny mb0">Taste &amp; adventure — Gumball, the Okanagan, the cars off the lot. The aspirational pull.</p></div>
+      <div class="pillarbox"><div class="pn">PILLAR 04</div><h4>The Legacy</h4><p class="tiny mb0">Giving &amp; mentorship. The Dream Rally, the family story. The heart that earns the love.</p></div>
+    </div>
+
+    <p class="tiny muted mt2" style="text-align:center;">
+      Rough content mix → <strong class="gold">Authority 45%</strong> &nbsp;·&nbsp; The Operator 25% &nbsp;·&nbsp; The Life 18% &nbsp;·&nbsp; The Legacy 12%
+    </p>
+  </div>
+  <div class="foot"><span>03 — Brand Positioning</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 7. POSITIONING STATEMENT + VOICE ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">03 — Positioning Statement</div>
+
+    <div class="panel-ink" style="border-left:4px solid var(--gold);">
+      <h4 class="kick" style="color:var(--gold2)">The positioning statement</h4>
+      <p class="big-quote" style="color:var(--cream);font-size:21pt;">
+        For collectors, builders and the simply curious, <span class="gold">Matt August</span> is the
+        rare insider who pairs a real exotic-car empire with the honesty to tell you the truth about it —
+        proving that the people who build the most are the ones giving the most away.</p>
+    </div>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">The voice — how he sounds</h4>
+        <table>
+          <tr><th>We are</th><th>We are not</th></tr>
+          <tr><td class="h">Credible</td><td>Hypey / "guru"</td></tr>
+          <tr><td class="h">Warm &amp; human</td><td>Cold flex</td></tr>
+          <tr><td class="h">Insider &amp; specific</td><td>Vague &amp; generic</td></tr>
+          <tr><td class="h">Generous</td><td>Salesy</td></tr>
+          <tr><td class="h">Aspirational</td><td>Out-of-reach</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <h4 class="kick">Signature phrases to own</h4>
+        <div style="margin-top:4px;">
+          <span class="chip">Ambition meets empathy</span>
+          <span class="chip">You saw it here first</span>
+          <span class="chip">Old-school values, new-school approach</span>
+          <span class="chip">What it really cost them</span>
+          <span class="chip">Redefining the experience</span>
+          <span class="chip">The August Score</span>
+        </div>
+        <div class="steal" style="margin-top:12px;">
+          <span class="lab">Rule of thumb</span>
+          <p class="small mb0">Every post should make a viewer think one of two things: <em>"I learned something"</em> or <em>"I wish that were my life."</em> If it does neither, it doesn't ship.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>03 — Positioning Statement</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 8. VISUAL IDENTITY ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">03 — Visual Identity</div>
+    <h2 class="title">Black, Gold &amp; Bone.</h2>
+    <p class="small mt1" style="max-width:5.5in;">
+      The personal brand inherits the augustbrand.com system so it feels like one world. Restrained,
+      masculine, expensive. The cars bring the color — the brand stays disciplined.</p>
+
+    <div class="grid4 mt2">
+      <div class="card" style="padding:0;overflow:hidden;"><div style="height:64px;background:#0c0c0d;"></div><div style="padding:8px 11px;"><div class="os" style="font-size:11pt;text-transform:uppercase;">Ink</div><div class="mono tiny muted">#0C0C0D</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="height:64px;background:#1a1a19;"></div><div style="padding:8px 11px;"><div class="os" style="font-size:11pt;text-transform:uppercase;">Charcoal</div><div class="mono tiny muted">#1A1A19</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="height:64px;background:#efa201;"></div><div style="padding:8px 11px;"><div class="os" style="font-size:11pt;text-transform:uppercase;">Gold</div><div class="mono tiny muted">#EFA201</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="height:64px;background:#fdf4e0;border-bottom:1px solid #eee;"></div><div style="padding:8px 11px;"><div class="os" style="font-size:11pt;text-transform:uppercase;">Cream</div><div class="mono tiny muted">#FDF4E0</div></div></div>
+    </div>
+
+    <div class="row mt2">
+      <div class="col">
+        <div class="card">
+          <h4 class="kick">Typography</h4>
+          <p class="os" style="font-size:26pt;text-transform:uppercase;font-weight:600;line-height:1;margin:2px 0 0;">Oswald</p>
+          <p class="tiny muted" style="margin:0 0 8px;">Display &amp; headlines — uppercase, tight, tracked</p>
+          <p style="font-size:13pt;margin:2px 0 0;">DM Sans</p>
+          <p class="tiny muted" style="margin:0 0 8px;">Body copy — clean, modern, legible</p>
+          <p class="mono" style="font-size:11pt;margin:2px 0 0;">Fira Code</p>
+          <p class="tiny muted mb0">Labels, data &amp; eyebrows — the "spec sheet" accent</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h4 class="kick">Design principles</h4>
+          <ul class="clean small mb0">
+            <li><strong>Negative space is luxury.</strong> Never crowd the frame.</li>
+            <li><strong>Gold is a scalpel,</strong> not a paint bucket — one accent per view.</li>
+            <li><strong>Spec-sheet labels.</strong> Mono type + numbers make everything feel precise &amp; authoritative.</li>
+            <li><strong>Editorial, not "salesy."</strong> Think a luxury magazine, not a dealership flyer.</li>
+            <li><strong>Consistent grid</strong> so the feed reads as one intentional gallery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>03 — Visual Identity</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 9. THE AUDIENCE ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">04 — The Audience</div>
+    <h2 class="title">Three Rooms<br>He's Speaking To.</h2>
+    <p class="small mt1" style="max-width:5.6in;color:var(--cream)">
+      Because the goal is <strong>thought leadership, partnerships, and a monetizable audience</strong>
+      — not direct car sales — every piece of content should serve one of these three rooms. The
+      enthusiasts build the reach that makes the other two rooms pay attention.</p>
+
+    <div class="grid3 mt2">
+      <div class="card gold-top">
+        <div class="mono tiny gold" style="letter-spacing:.14em;">ROOM 01 — REACH</div>
+        <h3 class="sub" style="margin-top:5px;">The Enthusiasts</h3>
+        <p class="tiny muted" style="margin-bottom:6px;">Car lovers, aspirational 20–45s, collectors-in-waiting.</p>
+        <p class="small mb0"><strong>They give us:</strong> volume, shares, the algorithm. <strong>They want:</strong> jaw-dropping cars, insider takes, the fantasy. The top of the funnel for everything else.</p>
+      </div>
+      <div class="card gold-top">
+        <div class="mono tiny gold" style="letter-spacing:.14em;">ROOM 02 — REVENUE</div>
+        <h3 class="sub" style="margin-top:5px;">Buyers &amp; Collectors</h3>
+        <p class="tiny muted" style="margin-bottom:6px;">High-net-worth clients, serious collectors, consignors.</p>
+        <p class="small mb0"><strong>They give us:</strong> deals &amp; credibility. <strong>They want:</strong> trust, taste, discretion, proof he knows the market better than they do.</p>
+      </div>
+      <div class="card gold-top">
+        <div class="mono tiny gold" style="letter-spacing:.14em;">ROOM 03 — LEVERAGE</div>
+        <h3 class="sub" style="margin-top:5px;">Partners &amp; Press</h3>
+        <p class="tiny muted" style="margin-bottom:6px;">Investors, brands, media bookers, fellow founders.</p>
+        <p class="small mb0"><strong>They give us:</strong> opportunity. <strong>They want:</strong> a serious operator with a platform — someone worth a deal, a stage, or an interview.</p>
+      </div>
+    </div>
+
+    <div class="panel-ink mt2">
+      <div class="row" style="align-items:center;">
+        <div style="flex:0 0 auto;"><div class="os gold" style="font-size:30pt;font-weight:600;line-height:1;">↑</div></div>
+        <div><h4 class="kick" style="color:var(--gold2)">The flywheel</h4>
+        <p class="small mb0" style="color:var(--cream)">Enthusiast reach → makes Matt look like an authority → which attracts buyers, partners and press → whose deals &amp; stories become the next piece of content → which earns more reach. The audience is the asset that compounds all three goals at once.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>04 — The Audience</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 10. COMPETITIVE FIELD — INTRO + DEALERS ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">05 — Competitive &amp; Inspiration Field</div>
+    <h2 class="title">Who To Study,<br>What To Steal.</h2>
+    <p class="small mt1" style="max-width:5.7in;">
+      Twelve people who've already built what Matt is building — across four buckets. None is a direct
+      local rival; they're the <em>playbook library</em>. For each, the single most stealable move.
+      <span class="muted">Follower counts are approximate (2025–26) and platform-blocked figures are estimates.</span></p>
+
+    <h3 class="sub mt2">Bucket A · Dealers &amp; Collectors <span class="mono tiny muted">— the closest analogs</span></h3>
+    <table class="mt1">
+      <tr><th style="width:1.5in">Who</th><th style="width:0.9in">Scale</th><th>Known for</th><th style="width:2.0in">Steal this</th></tr>
+      <tr>
+        <td class="h">David Lee<br><span class="mono tiny gold">@ferraricollector_davidlee</span></td>
+        <td>IG ~1.0M</td>
+        <td>The world's pre-eminent Ferrari collector; an <em>authority</em>, never a flipper. Provenance &amp; storytelling per car.</td>
+        <td><strong>"Authority collector, not salesman."</strong> Trust makes selling effortless. Tell each car's story, not its spec sheet.</td>
+      </tr>
+      <tr>
+        <td class="h">Manny Khoshbin<br><span class="mono tiny gold">@mannykhoshbin</span></td>
+        <td>IG ~3.2M</td>
+        <td>Immigrant-to-mogul real-estate + hypercar collector. Cars as <em>proof</em> of his business teaching.</td>
+        <td><strong>Cars as proof, business as product.</strong> Garage tours + delivery-day reveals as infinite, repeatable formats.</td>
+      </tr>
+      <tr>
+        <td class="h">Houston Crosta<br><span class="mono tiny gold">@houstoncrosta</span></td>
+        <td>IG ~132K</td>
+        <td>Vegas exotic operator (Royalty Exotic Cars). Serialized salvage/rebuild sagas.</td>
+        <td><strong>Serialize a project.</strong> An ongoing build/restoration arc drives binge-retention &amp; "rooting for him" loyalty.</td>
+      </tr>
+    </table>
+
+    <div class="steal mt2">
+      <span class="lab">Where Matt wins this bucket</span>
+      <p class="small mb0">Lee has the gravitas but slow hooks; Khoshbin has the funnel but "guru" risk; Crosta has the serialization but reads scrappy. Matt can take the <strong>authority of Lee, the formats of Khoshbin and the serialization of Crosta</strong> — with the hype dialed off and a real, ~100-car showroom behind him.</p>
+    </div>
+  </div>
+  <div class="foot"><span>05 — Competitive Field</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 11. COMPETITIVE — FORMAT CREATORS ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">05 — Competitive Field</div>
+    <h3 class="sub">Bucket B · Automotive Creators <span class="mono tiny muted">— steal the format, not the pacing</span></h3>
+    <table class="mt1">
+      <tr><th style="width:1.5in">Who</th><th style="width:0.9in">Scale</th><th>Known for</th><th style="width:2.0in">Steal this</th></tr>
+      <tr>
+        <td class="h">Supercar Blondie<br><span class="mono tiny gold">@supercarblondie</span></td>
+        <td>IG ~17M</td>
+        <td>The most <em>Instagram-native</em> model here. Hook-first reveals; jaw-drop feature in the first 2 seconds.</td>
+        <td><strong>Feature-first, hook in 2 seconds.</strong> Lead with the wildest detail — never an intro. Exclusive first-look as a moat.</td>
+      </tr>
+      <tr>
+        <td class="h">Doug DeMuro<br><span class="mono tiny gold">@dougdemuro</span></td>
+        <td>IG ~500K</td>
+        <td>The "explainer authority." Built &amp; sold Cars &amp; Bids ($37M). Invented the <em>DougScore</em> rubric.</td>
+        <td><strong>Invent a proprietary, named score.</strong> The single most stealable idea in this doc → the <em>August Score</em> (p.15).</td>
+      </tr>
+      <tr>
+        <td class="h">Shmee150<br><span class="mono tiny gold">@shmee150</span></td>
+        <td>IG ~2.0M</td>
+        <td>The owner-collector. Audience follows the <em>ownership journey</em> of his own cars.</td>
+        <td><strong>Turn each car into an arc</strong> — source → acquire → live with → sell. A dealer has an endless pipeline of these.</td>
+      </tr>
+      <tr>
+        <td class="h">TheStradman<br><span class="mono tiny gold">@thestradman</span></td>
+        <td>IG ~2.0M</td>
+        <td>Rags-to-supercars personality. Near-daily vlogs; cars as recurring "characters."</td>
+        <td><strong>Personality &gt; product.</strong> Put the man on camera as the character; episodic road-trips turn inventory into adventure.</td>
+      </tr>
+    </table>
+
+    <h3 class="sub mt3">Bucket C · Lifestyle Entrepreneurs <span class="mono tiny muted">— the personal-brand-as-business playbook</span></h3>
+    <table class="mt1">
+      <tr><th style="width:1.5in">Who</th><th style="width:0.9in">Scale</th><th>Known for</th><th style="width:2.0in">Steal this</th></tr>
+      <tr>
+        <td class="h">Ryan Serhant<br><span class="mono tiny gold">@ryanserhant</span></td>
+        <td>IG ~3M</td>
+        <td><em>The tightest analog.</em> Luxury-sales operator → media-to-commerce empire (Netflix, books, brokerage).</td>
+        <td><strong>Treat every launch like a product launch.</strong> Teasers, countdowns, team amplification, all aimed at one date.</td>
+      </tr>
+      <tr>
+        <td class="h">GaryVee<br><span class="mono tiny gold">@garyvee</span></td>
+        <td>IG ~12M</td>
+        <td>The founder-led content machine. The personal brand <em>is</em> the distribution strategy.</td>
+        <td><strong>Pillar-content atomization.</strong> One long anchor → 20+ micro-clips. The engine on p.19.</td>
+      </tr>
+      <tr>
+        <td class="h">Daniel Mac<br><span class="mono tiny gold">@itsdanielmac</span></td>
+        <td>IG ~3M</td>
+        <td>One ownable hook ("what do you do for a living?") → podcast + Legends Rally events.</td>
+        <td><strong>Own one repeatable hook</strong> + convert audience into <em>IRL events</em> (a natural fit for the Dream Rally).</td>
+      </tr>
+    </table>
+  </div>
+  <div class="foot"><span>05 — Competitive Field</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 12. COMPETITIVE — MENTORS ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">05 — Competitive Field</div>
+    <h3 class="sub">Bucket D · Mentor / Wealth-Builders <span class="mono tiny muted">— the monetization models</span></h3>
+    <table class="mt1">
+      <tr><th style="width:1.5in">Who</th><th style="width:0.9in">Scale</th><th>Known for</th><th style="width:2.0in">Steal this</th></tr>
+      <tr>
+        <td class="h">Grant Cardone<br><span class="mono tiny gold">@grantcardone</span></td>
+        <td>IG ~5M</td>
+        <td>The maximalist mogul brand. A fully-built monetization ladder, "10X" IP.</td>
+        <td><strong>The funnel architecture</strong> (free → event → fund) — but borrow the structure, <em>not</em> the bombast.</td>
+      </tr>
+      <tr>
+        <td class="h">Alex Hormozi<br><span class="mono tiny gold">@hormozi</span></td>
+        <td>IG ~5M</td>
+        <td>The "anti-guru." Value-first, no-flex, gives the whole playbook away.</td>
+        <td><strong>Free-then-trust.</strong> The information is the lead magnet; trust routes the right people to what only Matt can offer.</td>
+      </tr>
+      <tr>
+        <td class="h">Codie Sanchez<br><span class="mono tiny gold">@codiesanchez</span></td>
+        <td>IG ~3M</td>
+        <td>"Buy boring businesses." One ownable thesis; newsletter-first engine.</td>
+        <td><strong>Own a one-line thesis</strong> + build a <em>newsletter</em> (social is rented, email is owned).</td>
+      </tr>
+    </table>
+
+    <div class="rule mt2"></div>
+    <h2 class="title" style="font-size:23pt;">The 7 Patterns<br>That Recur Everywhere</h2>
+    <div class="grid2 mt1">
+      <div><ol class="steps small">
+        <li><strong>Own 2–3 repeatable "pillar" formats</strong> and run them forever — don't do everything.</li>
+        <li><strong>Invent a proprietary, named framework</strong> (the DougScore effect) → the <em>August Score</em>.</li>
+        <li><strong>Feature-first hooks</strong> — the wildest detail in the first 1–2 seconds.</li>
+        <li><strong>Lead with the person &amp; the origin story</strong> — the man is the brand.</li>
+      </ol></div>
+      <div><ol class="steps small" start="5" style="counter-reset:s 4;">
+        <li><strong>Exploit exclusive first-look access</strong> — Matt sees the cars before the public.</li>
+        <li><strong>Run the atomization engine</strong> — one anchor shoot becomes a week of posts.</li>
+        <li><strong>Build the audience into a funnel</strong> — and own the email list / events.</li>
+      </ol></div>
+    </div>
+    <p class="small muted mt1" style="text-align:center;">Matt's edge over all twelve: he can run every one of these <em>with real cars and a real P&amp;L behind him</em> — credibility without bombast is the open lane.</p>
+  </div>
+  <div class="foot"><span>05 — Competitive Field</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 13. CONTENT STRATEGY — PILLARS→FRANCHISES ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">06 — The Content Strategy</div>
+    <h2 class="title">From Pillars<br>To Franchises.</h2>
+    <p class="small mt1" style="max-width:5.7in;">
+      Pillars are <em>themes</em>; franchises are <em>shows</em>. Each franchise is a named, repeatable
+      format the audience learns to expect — and that refreshes infinitely with new inventory, new
+      guests and new deals. This is the content engine.</p>
+
+    <table class="mt2">
+      <tr><th style="width:1.3in">Franchise</th><th style="width:1.0in">Pillar</th><th>What it is</th><th style="width:1.1in">Serves</th></tr>
+      <tr><td class="h gold">First Look</td><td>Authority</td><td>Exclusive new-arrival reveals — wildest detail in the first 2 seconds. The reach engine.</td><td>Reach</td></tr>
+      <tr><td class="h gold">The August Score</td><td>Authority</td><td>His proprietary rating of every exotic. Ownable IP that makes him <em>the judge</em>.</td><td>Authority</td></tr>
+      <tr><td class="h gold">From the Lot</td><td>Authority</td><td>Quick market takes — what's appreciating, what to buy/avoid. Insider truth.</td><td>Authority</td></tr>
+      <tr><td class="h gold">Founder's Table</td><td>The Operator</td><td>Atomized <em>August After Dark</em> clips — Matt extracting how builders won.</td><td>Press / Partners</td></tr>
+      <tr><td class="h gold">Operator's Notes</td><td>The Operator</td><td>60-second business/wealth lessons from running a multi-business empire.</td><td>Partners / Monetize</td></tr>
+      <tr><td class="h gold">Delivered</td><td>The Life</td><td>Client delivery-day emotion. "Redefining experience" in human form.</td><td>Trust / Buyers</td></tr>
+      <tr><td class="h gold">The Build</td><td>The Life</td><td>Serialized August Customs restoration/wrap sagas. Binge-retention.</td><td>Reach</td></tr>
+      <tr><td class="h gold">Ambition&nbsp;Meets&nbsp;Empathy</td><td>The Legacy</td><td>The Dream Rally &amp; Foundation story. Cars with a cause — his deepest moat.</td><td>Love / Press</td></tr>
+    </table>
+
+    <p class="tiny muted mt2 mb0" style="text-align:center;">Eight franchises, four pillars — but we <strong>launch with three</strong> (First Look · The August Score · Founder's Table) and add the rest as cadence builds.</p>
+  </div>
+  <div class="foot"><span>06 — The Content Strategy</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 14. THE AUGUST SCORE ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">06 — The Signature IP</div>
+    <h2 class="title">The <span style="color:var(--gold)">August Score</span></h2>
+    <p class="small mt1" style="max-width:5.7in;color:var(--cream)">
+      The most important single idea in this document. Doug DeMuro built an empire on the
+      "DougScore." Matt should own the exotic-car equivalent — a proprietary, repeatable rubric that
+      turns every car on the lot into recognizable content and crowns him <em>the authority who
+      judges the cars</em>, not just shows them.</p>
+
+    <div class="grid3 mt2">
+      <div class="card"><div class="stat"><div class="n" style="font-size:21pt;">Desire</div></div><p class="tiny muted mb0">The gut-punch. Does it stop the scroll?</p></div>
+      <div class="card"><div class="stat"><div class="n" style="font-size:21pt;">Daily-ability</div></div><p class="tiny muted mb0">Could you actually live with it?</p></div>
+      <div class="card"><div class="stat"><div class="n" style="font-size:21pt;">Soul</div></div><p class="tiny muted mb0">Character, sound, drama, story.</p></div>
+      <div class="card"><div class="stat"><div class="n" style="font-size:21pt;">Flex</div></div><p class="tiny muted mb0">Status &amp; presence. The arrival factor.</p></div>
+      <div class="card"><div class="stat"><div class="n" style="font-size:21pt;">The Play</div></div><p class="tiny muted mb0">Investment view — buy, hold or avoid?</p></div>
+      <div class="card" style="background:var(--ink);border-color:var(--gold);"><div class="stat"><div class="n" style="color:var(--gold2);">/100</div></div><p class="tiny mb0" style="color:var(--cream)">The headline number every post is built around.</p></div>
+    </div>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">Why it wins</h4>
+        <ul class="clean small mb0">
+          <li><strong>Format = freedom.</strong> Every new arrival is instant, recognizable content.</li>
+          <li><strong>Authority transfer.</strong> The man who scores the cars <em>is</em> the expert.</li>
+          <li><strong>Debate = engagement.</strong> Scores make people argue in the comments.</li>
+          <li><strong>Ownable.</strong> "What's the August Score?" becomes a thing people ask.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="steal" style="height:100%;">
+          <span class="lab">Make it real</span>
+          <p class="small mb0">Lock the five categories, design a clean gold-on-black score card overlay (reusable template), and apply it to <strong>every</strong> First Look. Pin the best three. Build a Highlight called "August Score" so it becomes a catalogue. Within 90 days, it should be the thing he's known for.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>06 — The Signature IP</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 15. FRANCHISES DETAIL 1 ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">06 — The Franchises, In Detail</div>
+    <h2 class="title" style="font-size:25pt;">The Reach Builders</h2>
+
+    <div class="franchise gold-top mt2" style="border-top:3px solid var(--gold);">
+      <div class="ft"><span class="fname">First Look</span><span><span class="tag">Reels</span><span class="tag">4–5 / wk</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> Matt walks up to a just-arrived exotic and reveals the single most jaw-dropping detail in the first two seconds — "<em>This is the only one in Canada.</em>" No intro, no "what's up guys." His structural edge: as a dealer he literally sees these cars before the public. <strong>Hook bank:</strong> the price, the rarity, the hidden feature, the story of who ordered it. <strong>Always ends:</strong> "You saw it here first."</p>
+    </div>
+
+    <div class="franchise mt2">
+      <div class="ft"><span class="fname">The Build</span><span><span class="tag">Reels series</span><span class="tag">weekly arc</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> A serialized restoration, wrap or full custom job through August Customs — documented start to reveal across multiple posts. Part 1 hooks ("we just got the worst Lambo in the country"), each episode ends on a cliffhanger, the finale is a satisfying transformation. Binge-retention that brings people <em>back</em>, not just past.</p>
+    </div>
+
+    <div class="franchise mt2">
+      <div class="ft"><span class="fname">Delivered</span><span><span class="tag">Reels</span><span class="tag">Feed</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> The emotional moment a client takes delivery — the keys, the first start-up, the reaction. This is "redefining the experience" made visible, and it quietly proves Matt sells real cars to real people. Warm, human, aspirational. The antidote to cold flex.</p>
+    </div>
+
+    <div class="panel mt2">
+      <h4 class="kick">Why these three lead on reach</h4>
+      <p class="small mb0">All three are <strong>visual, emotional and infinitely renewable</strong> — every week brings a new car, a new build stage, a new delivery. They feed the algorithm while the authority and operator franchises do the heavy lifting on credibility.</p>
+    </div>
+  </div>
+  <div class="foot"><span>06 — The Franchises</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 16. FRANCHISES DETAIL 2 ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">06 — The Franchises, In Detail</div>
+    <h2 class="title" style="font-size:25pt;">The Authority Builders</h2>
+
+    <div class="franchise gold-top mt2" style="border-top:3px solid var(--gold);">
+      <div class="ft"><span class="fname">Founder's Table</span><span><span class="tag">Podcast atomized</span><span class="tag">3–4 clips / ep</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> <em>August After Dark</em> is already a goldmine — we just need to <em>cut it for Instagram</em>. Pull the 3–4 most quotable, surprising or emotional 30–60s moments from each episode ("the people who build the most are the ones giving the most away"). This positions Matt as a peer to the builders he interviews, attracts future guests, and is the single best magnet for press &amp; partners.</p>
+    </div>
+
+    <div class="franchise mt2">
+      <div class="ft"><span class="fname">Operator's Notes</span><span><span class="tag">Reels</span><span class="tag">2 / wk</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> 45–60s talking-head lessons drawn from actually running a seven-figure, multi-business empire — hiring, negotiating a six-figure car deal, building a brand from a family name. Hormozi-style substance, dialed classy. <strong>Critical rule:</strong> his teaching must visibly be <em>downstream of real operating results</em> — he shows the work, then the lesson. This is the pillar that eventually monetizes.</p>
+    </div>
+
+    <div class="franchise mt2">
+      <div class="ft"><span class="fname">From the Lot</span><span><span class="tag">Reels</span><span class="tag">Carousels</span></span></div>
+      <p class="small mb0"><strong>The format:</strong> Fast, opinionated market intelligence — "<em>3 exotics that'll be worth double by 2030,</em>" "<em>don't buy this one, here's why.</em>" Carousels for the saves, Reels for the reach. This is pure authority: the insider telling you the truth nobody at a normal dealership will.</p>
+    </div>
+
+    <div class="franchise mt2" style="background:var(--ink);color:var(--cream);">
+      <div class="ft"><span class="fname" style="color:var(--gold2)">Ambition Meets Empathy</span><span><span class="tag">Feature series</span></span></div>
+      <p class="small mb0" style="color:var(--cream)"><strong>The format:</strong> The Okanagan Dream Rally and Family Foundation — cars deployed for good. His deepest, least-copyable moat. Run heavily around rally season; let it carry the brand's heart all year.</p>
+    </div>
+  </div>
+  <div class="foot"><span>06 — The Franchises</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 17. INSTAGRAM ARCHITECTURE ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">06 — The Instagram Architecture</div>
+    <h2 class="title">Reels Reach.<br>Feed Builds Trust.<br>Stories Build Relationships.</h2>
+
+    <div class="grid3 mt2">
+      <div class="card gold-top">
+        <div class="mono tiny gold">REELS · THE ENGINE</div>
+        <h3 class="sub" style="margin-top:4px;">4–5 / week</h3>
+        <p class="tiny muted mb0">First Look · August Score · Founder's Table clips · Operator's Notes · The Build. <strong>Job:</strong> reach &amp; new followers. Feature-first hooks, captions written for shares &amp; saves.</p>
+      </div>
+      <div class="card gold-top">
+        <div class="mono tiny gold">FEED &amp; CAROUSELS · DEPTH</div>
+        <h3 class="sub" style="margin-top:4px;">2–3 / week</h3>
+        <p class="tiny muted mb0">From the Lot breakdowns, story carousels, score cards, editorial car photography. <strong>Job:</strong> saves, authority, a feed that looks like a luxury gallery when a partner lands on it.</p>
+      </div>
+      <div class="card gold-top">
+        <div class="mono tiny gold">STORIES · THE RELATIONSHIP</div>
+        <h3 class="sub" style="margin-top:4px;">Daily</h3>
+        <p class="tiny muted mb0">BTS, polls, "ask me anything about exotics," day-in-the-life, DMs. <strong>Job:</strong> daily presence &amp; the warm channel where partnerships and deals actually start.</p>
+      </div>
+    </div>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">Profile as a landing page</h4>
+        <ul class="clean small mb0">
+          <li><strong>Bio</strong> that states the position in one line: <em>"Exotic cars · 3rd-gen dealer · $4.7M raised · Host, August After Dark."</em></li>
+          <li><strong>Highlights</strong> = the franchises (First Look · August Score · Builds · Dream Rally · The Podcast).</li>
+          <li><strong>Link</strong> to the augustbrand.com hub + newsletter signup.</li>
+          <li><strong>Pin</strong> the three strongest cornerstone Reels.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="steal" style="height:100%;">
+          <span class="lab">The unfair advantage</span>
+          <p class="small mb0">@augustmotorcars (~217K) should systematically feed @mattaugust — tagged appearances, "follow our founder," cross-posted Stories. <strong>This single lever can do more for growth in 90 days than any individual post.</strong> We are not starting from 24K; we're starting from a warm 217K.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>06 — Instagram Architecture</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 18. PRODUCTION ENGINE ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">07 — The Production Engine</div>
+    <h2 class="title">One Shoot.<br>Twenty Posts.</h2>
+    <p class="small mt1" style="max-width:5.7in;">
+      The reason most founder brands die is burnout. The fix is GaryVee's atomization model: Matt
+      gives <strong>one focused block of time per week</strong>; the team turns it into a full week of
+      content. Frequent on-camera, minimal disruption to running the business.</p>
+
+    <div class="panel mt2">
+      <h4 class="kick">The weekly anchor (one half-day on the lot)</h4>
+      <div class="grid4 mt1">
+        <div><div class="os gold" style="font-size:15pt;text-transform:uppercase;">1 Podcast</div><p class="tiny muted mb0">Record an August After Dark episode → Founder's Table clips.</p></div>
+        <div><div class="os gold" style="font-size:15pt;text-transform:uppercase;">2–3 First Looks</div><p class="tiny muted mb0">Walk the new arrivals → Reels + score cards.</p></div>
+        <div><div class="os gold" style="font-size:15pt;text-transform:uppercase;">4–5 Notes</div><p class="tiny muted mb0">Batch talking-head lessons in one setup.</p></div>
+        <div><div class="os gold" style="font-size:15pt;text-transform:uppercase;">B-roll</div><p class="tiny muted mb0">Cinematic car &amp; lifestyle footage to cover everything.</p></div>
+      </div>
+    </div>
+
+    <div class="row mt2">
+      <div class="col">
+        <h4 class="kick">The atomization flow</h4>
+        <ol class="steps small mb0">
+          <li><strong>Capture</strong> the anchor block (podcast + walkthroughs + talking heads + B-roll).</li>
+          <li><strong>Cut</strong> into 15–20 platform-native pieces — Reels, carousels, Stories.</li>
+          <li><strong>Caption</strong> each with a hook / value / story / CTA.</li>
+          <li><strong>Schedule</strong> across the week; reserve slots for reactive Stories.</li>
+          <li><strong>Cross-post</strong> winners from @augustmotorcars.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h4 class="kick">The lean team</h4>
+        <ul class="clean small">
+          <li><strong>Matt</strong> — talent. ~4–5 focused hours/week, on camera.</li>
+          <li><strong>Videographer / editor</strong> — captures the anchor, cuts the week.</li>
+          <li><strong>Social manager</strong> — captions, scheduling, community &amp; DMs.</li>
+        </ul>
+        <div class="steal">
+          <span class="lab">Volume beats polish</span>
+          <p class="small mb0">Consistency is the #1 growth lever. A good post today beats a perfect post next month.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>07 — The Production Engine</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 19. AESTHETIC DIRECTION ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">08 — Aesthetic Direction</div>
+    <h2 class="title">How It Should<br>Look &amp; Feel.</h2>
+
+    <div class="grid2 mt2">
+      <div class="card">
+        <h4 class="kick">The grade &amp; the grid</h4>
+        <ul class="clean small mb0">
+          <li><strong>Warm, rich, contrasty</strong> grade — deep blacks, golden highlights. Never flat or cold.</li>
+          <li><strong>Cinematic motion</strong> — slow gimbal moves, shallow depth, the car as a hero object.</li>
+          <li><strong>Consistent overlays</strong> — the gold-on-black spec-sheet / score-card template on every relevant post.</li>
+          <li><strong>Feed rhythm</strong> — alternate hero car shots, Matt-on-camera, and text/score cards so the grid reads intentional.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="kick">Caption framework — every post</h4>
+        <ol class="steps small mb0">
+          <li><strong>Hook</strong> — a scroll-stopping first line (it shows in the feed).</li>
+          <li><strong>Value or story</strong> — the insight, the spec, the moment.</li>
+          <li><strong>Voice</strong> — one line of Matt's POV / opinion.</li>
+          <li><strong>CTA</strong> — save it, follow for more, or "DM me."</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="grid2 mt2">
+      <div class="panel-ink">
+        <h4 class="kick" style="color:var(--gold2)">Do</h4>
+        <ul class="clean small mb0" style="color:var(--cream)">
+          <li>Lead with the car or the face — never a logo.</li>
+          <li>Subtitle every Reel (sound-off viewing).</li>
+          <li>Let real moments breathe — the start-up, the reaction.</li>
+          <li>Keep the gold accent surgical.</li>
+        </ul>
+      </div>
+      <div class="panel-ink">
+        <h4 class="kick" style="color:var(--gold2)">Don't</h4>
+        <ul class="clean small mb0" style="color:var(--cream)">
+          <li>No "guru" hype, no stock-flex clichés.</li>
+          <li>No cluttered, over-graphic'd frames.</li>
+          <li>No selling in every post — earn the trust first.</li>
+          <li>Don't hide Matt — the man is the brand.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>08 — Aesthetic Direction</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 20. 90-DAY ROADMAP ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">09 — 90-Day Launch Roadmap</div>
+    <h2 class="title">Foundation →<br>Ignition → Authority.</h2>
+
+    <div class="card gold-top mt2">
+      <div class="row" style="align-items:baseline;"><h3 class="sub" style="flex:0 0 1.5in;">Phase 1<br><span class="mono tiny muted">WEEKS 1–4</span></h3>
+      <div class="col"><h4 class="kick">Foundation</h4>
+      <p class="small mb0">Optimize @mattaugust (bio, handle, highlights, link). Lock the <strong>August Score</strong> rubric &amp; design the card template. Build the brand kit (overlays, fonts, grade). Run the first two anchor shoots &amp; bank a content buffer. Pin three cornerstone posts. Baseline the metrics.</p></div></div>
+    </div>
+
+    <div class="card gold-top mt2">
+      <div class="row" style="align-items:baseline;"><h3 class="sub" style="flex:0 0 1.5in;">Phase 2<br><span class="mono tiny muted">WEEKS 5–8</span></h3>
+      <div class="col"><h4 class="kick">Ignition</h4>
+      <p class="small mb0">Launch the three lead franchises (First Look · August Score · Founder's Table). Hit full cadence — 4–5 Reels, 2–3 feed, daily Stories. <strong>Turn on the @augustmotorcars cross-promotion engine.</strong> Start the newsletter capture. Identify early winners in the data.</p></div></div>
+    </div>
+
+    <div class="card gold-top mt2">
+      <div class="row" style="align-items:baseline;"><h3 class="sub" style="flex:0 0 1.5in;">Phase 3<br><span class="mono tiny muted">WEEKS 9–12</span></h3>
+      <div class="col"><h4 class="kick">Authority &amp; Leverage</h4>
+      <p class="small mb0">Double down on what's working; add Operator's Notes &amp; From the Lot. Launch the newsletter properly. Run the first partner/PR push — pitch Matt as a podcast guest &amp; media voice. Plan an IRL activation around the Dream Rally. Review, report, set the next quarter.</p></div></div>
+    </div>
+
+    <p class="tiny muted mt2 mb0" style="text-align:center;">Each phase ends with a metrics review — we let the data, not opinion, decide what scales.</p>
+  </div>
+  <div class="foot"><span>09 — 90-Day Roadmap</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 21. METRICS ============ -->
+<section class="page dark">
+  <div class="pad">
+    <div class="eyebrow">10 — Metrics That Matter</div>
+    <h2 class="title">What We Measure.</h2>
+    <p class="small mt1" style="max-width:5.6in;color:var(--cream)">
+      Followers are the vanity number; the real wins are <strong>authority signals</strong> (saves,
+      shares), <strong>reach</strong>, and <strong>qualified inbound</strong> (partners, press, buyers).
+      Targets below assume the cross-promotion engine is switched on.</p>
+
+    <div class="mt2">
+      <div class="kpi-row"><span class="small"><strong>Follower growth</strong> <span class="muted">— the audience asset</span></span><span class="os gold" style="font-size:13pt;">~24K → 60–80K</span></div>
+      <div class="kpi-row"><span class="small"><strong>Reach / views per Reel</strong> <span class="muted">— top-of-funnel health</span></span><span class="os gold" style="font-size:13pt;">trend ↑ wk/wk</span></div>
+      <div class="kpi-row"><span class="small"><strong>Saves &amp; shares</strong> <span class="muted">— the true authority signal</span></span><span class="os gold" style="font-size:13pt;">the north star</span></div>
+      <div class="kpi-row"><span class="small"><strong>Profile → link clicks</strong> <span class="muted">— hub &amp; newsletter</span></span><span class="os gold" style="font-size:13pt;">↑ conversion</span></div>
+      <div class="kpi-row"><span class="small"><strong>Newsletter signups</strong> <span class="muted">— the owned asset</span></span><span class="os gold" style="font-size:13pt;">0 → 2,000+</span></div>
+      <div class="kpi-row"><span class="small"><strong>Qualified DMs / inbound</strong> <span class="muted">— partners · press · buyers</span></span><span class="os gold" style="font-size:13pt;">the business win</span></div>
+      <div class="kpi-row" style="border-bottom:none;"><span class="small"><strong>Media &amp; podcast bookings</strong> <span class="muted">— thought-leadership proof</span></span><span class="os gold" style="font-size:13pt;">first 1–2</span></div>
+    </div>
+
+    <div class="panel-ink mt2">
+      <h4 class="kick" style="color:var(--gold2)">The north-star question</h4>
+      <p class="big-quote" style="color:var(--cream);font-size:19pt;">Is Matt becoming the name people <span class="gold">cite</span> when they talk about exotic cars — and is that bringing deals, stages &amp; partners to his door?</p>
+    </div>
+  </div>
+  <div class="foot"><span>10 — Metrics That Matter</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 22. APPENDIX — CALENDAR ============ -->
+<section class="page cream">
+  <div class="pad">
+    <div class="eyebrow">11 — Appendix</div>
+    <h2 class="title" style="font-size:25pt;">A Sample Week<br>On The Feed.</h2>
+    <p class="small mt1" style="max-width:5.6in;">One repeatable weekly pattern — proof the engine produces a full, balanced week from a single anchor shoot. Daily Stories run underneath all of it.</p>
+
+    <table class="cal mt2">
+      <tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+      <tr>
+        <td><span class="day">MON</span><span class="fmt">First Look</span><br><span class="typ">Reel · Reach</span></td>
+        <td><span class="day">TUE</span><span class="fmt">From the Lot</span><br><span class="typ">Carousel</span></td>
+        <td><span class="day">WED</span><span class="fmt">Founder's Table</span><br><span class="typ">Reel · Authority</span></td>
+        <td><span class="day">THU</span><span class="fmt">Operator's Notes</span><br><span class="typ">Reel</span></td>
+        <td><span class="day">FRI</span><span class="fmt">First Look / Build</span><br><span class="typ">Reel · Reach</span></td>
+        <td><span class="day">SAT</span><span class="fmt">Delivered</span><br><span class="typ">Reel · Trust</span></td>
+        <td><span class="day">SUN</span><span class="fmt">August Score</span><br><span class="typ">Feed · IP</span></td>
+      </tr>
+    </table>
+
+    <div class="grid2 mt3">
+      <div class="card">
+        <h4 class="kick">Caption template</h4>
+        <p class="mono tiny mb0" style="line-height:1.7;">
+          <span class="gold">[HOOK]</span> "Only one of these in Canada."<br>
+          <span class="gold">[VALUE]</span> One spec / story / number that pays<br>off the hook.<br>
+          <span class="gold">[VOICE]</span> Matt's one-line take.<br>
+          <span class="gold">[CTA]</span> "Save this / follow / DM me."<br>
+          <span class="gold">[TAGS]</span> 5–10 mixed reach + niche.</p>
+      </div>
+      <div class="card">
+        <h4 class="kick">Hook bank — First Look</h4>
+        <ul class="clean tiny mb0">
+          <li>"The most expensive car we've ever had."</li>
+          <li>"This shouldn't be street legal."</li>
+          <li>"The guy who ordered this changed his mind…"</li>
+          <li>"You can't buy this one new anymore."</li>
+          <li>"Guess the price before I tell you."</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>11 — Appendix</span><span class="num">P.&nbsp;</span></div>
+</section>
+
+<!-- ============ 23. THE ASK / CLOSE ============ -->
+<section class="page black">
+  <div class="cover-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <span class="cover-mark">11 — The Ask</span>
+      <span class="cover-mark" style="color:var(--gray)">Let's Build It</span>
+    </div>
+
+    <div style="margin-top:auto;">
+      <div class="cover-rule"></div>
+      <h2 class="title" style="font-size:40pt;margin-top:16px;color:var(--cream)">What We Need<br>From Matt.</h2>
+      <p class="small" style="max-width:5in;color:var(--gray);">The strategy is built. Three commitments turn it on:</p>
+
+      <div class="grid3 mt2">
+        <div class="panel-ink"><div class="os gold" style="font-size:24pt;">01</div><h4 class="kick" style="color:var(--gold2)">The time</h4><p class="tiny mb0" style="color:var(--cream)">~4–5 focused, on-camera hours a week for the anchor shoot. Non-negotiable, and the whole engine runs on it.</p></div>
+        <div class="panel-ink"><div class="os gold" style="font-size:24pt;">02</div><h4 class="kick" style="color:var(--gold2)">The cross-promo</h4><p class="tiny mb0" style="color:var(--cream)">Green-light @augustmotorcars feeding @mattaugust. This is the single biggest growth lever we have.</p></div>
+        <div class="panel-ink"><div class="os gold" style="font-size:24pt;">03</div><h4 class="kick" style="color:var(--gold2)">The green light</h4><p class="tiny mb0" style="color:var(--cream)">Sign off on the August Score, the franchises, and the look — and confirm any faith / family layer to add.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;">
+      <p class="big-quote" style="color:var(--cream);font-size:23pt;">The cars are already famous.<br>Now we make the <span class="gold">man</span> famous.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;">
+        <span class="mono" style="font-size:7.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);">Matt August · Creative Direction · 2026</span>
+        <span class="mono" style="font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);">Ambition Meets Empathy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
